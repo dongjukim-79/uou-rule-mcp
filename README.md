@@ -14,6 +14,7 @@ Claude에 **커넥터로 연결**하면 규정에 관한 질문에 **근거 조�
 |---|---|
 | [어떻게 만들었나](docs/HOW_IT_WAS_BUILT.md) | 설계 결정, 수집·청킹·검색 구조, 운영하며 고친 것 |
 | [검색 성능](docs/EVALUATION.md) | 737문항 × 9개 AI 모델 벤치마크와 검색 정확도 |
+| 벤치마크 보고서 원문 | [10문항](https://dongjukim-79.github.io/uou-rule-mcp/reports/bench-10.html) · [100문항](https://dongjukim-79.github.io/uou-rule-mcp/reports/bench-100.html) · [737문항 × 9모델](https://dongjukim-79.github.io/uou-rule-mcp/reports/bench-737.html) · [737문항 전체 문답](https://dongjukim-79.github.io/uou-rule-mcp/reports/bench-737-all-answers.html) |
 | [직접 운영하기](docs/SELF_HOSTING.md) | 같은 서비스를 직접 띄우려는 분(이용자는 필요 없음) |
 
 ## 1. 커넥터 주소 받기
