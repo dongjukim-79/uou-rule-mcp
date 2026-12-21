@@ -1,0 +1,12 @@
+# 월 1회 전수 점검 (열거·hseq 대조로 감지 누락 보완)
+[Unit]
+Description=UOU Rule monthly full verification
+After=network-online.target
+# 실패를 사람에게 알린다 — 로그에만 남기면 아무도 모른다.
+OnFailure=uou-rule-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv/bin/python -m updater.run_update --full
+TimeoutStartSec=10800

@@ -1,0 +1,11 @@
+# 매일 09:00 — 새벽 갱신(03:00)이 끝나고도 한참 뒤라 정상이면 반드시 통과한다.
+[Unit]
+Description=Daily UOU rule index freshness check
+
+[Timer]
+OnCalendar=*-*-* 09:00:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

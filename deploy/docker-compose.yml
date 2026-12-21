@@ -1,0 +1,12 @@
+# Qdrant 벡터 DB — 새 서버에서:  cd deploy && docker compose up -d
+# 이미 다른 Qdrant가 있으면 그것을 써도 된다(컬렉션 uou_rules만 추가된다).
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.18.2      # 운영에서 검증한 버전. latest를 쓰지 않는다
+    container_name: uou-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"   # 루프백만 바인드 — 외부 노출 금지
+      - "127.0.0.1:6334:6334"   # gRPC
+    volumes:
+      - ./qdrant_storage:/qdrant/storage

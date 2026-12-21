@@ -1,0 +1,10 @@
+# 갱신·점검 실패 시 알림 (다른 유닛의 OnFailure= 에서 호출)
+# 인스턴스 이름(%i)이 실패한 유닛명이다: OnFailure=uou-rule-alert@%n.service
+[Unit]
+Description=UOU Rule failure notification for %i
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv/bin/python -m updater.notify %i
+TimeoutStartSec=120

@@ -1,0 +1,29 @@
+# systemd user 유닛 — ~/.config/systemd/user/uou-rule-mcp.service 로 복사
+# systemctl --user daemon-reload && systemctl --user enable --now uou-rule-mcp
+# 부팅 시 자동 시작에는 lingering 필요: loginctl enable-linger "$USER"
+[Unit]
+Description=UOU Rule MCP server (FastMCP + BGE-M3 + Qdrant)
+After=network-online.target docker.service
+Wants=network-online.target
+# 설정 오류로 인한 무한 재시작 루프 방지(포트 충돌로 823회 재시작한 전례).
+# 10분 안에 20회 실패하면 포기하고 멈춘다 — journalctl로 원인 확인할 것.
+StartLimitIntervalSec=600
+StartLimitBurst=20
+
+[Service]
+WorkingDirectory=@REPO@
+# Qdrant(docker 컨테이너)가 뜬 뒤에 기동
+ExecStartPre=@REPO@/deploy/wait-for-qdrant.sh
+ExecStart=@REPO@/.venv/bin/python -m mcp_server.server
+# on-failure는 정상 종료코드로 죽거나 행(hang)에 걸리면 못 살린다
+Restart=always
+RestartSec=10
+# 모델 로딩 ~20초 + Qdrant 대기
+TimeoutStartSec=300
+# 정상 RSS 약 8GB. 누수 시 이 머신의 다른 서비스까지
+# 말려들지 않도록 상한을 둔다. Max 초과 시 커널이 죽이고 위 Restart가 살린다.
+MemoryHigh=12G
+MemoryMax=16G
+
+[Install]
+WantedBy=default.target

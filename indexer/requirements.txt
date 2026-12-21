@@ -1,0 +1,9 @@
+# 운영 버전 그대로 재현하려면 저장소 최상위 requirements.lock을 쓴다(이 파일은 범위만 적어 둔 것).
+# Phase 3 색인 (RTX 3090, CUDA)
+# python3 -m venv .venv && source .venv/bin/activate && pip install -r indexer/requirements.txt
+FlagEmbedding>=1.3.0
+qdrant-client>=1.12.0
+torch>=2.2          # CUDA 빌드 자동 선택. 이미 설치돼 있으면 재설치 불필요
+transformers<5      # 5.x는 tokenizer.prepare_for_model을 제거 — FlagEmbedding 1.4.0
+                    # 리랭커(AbsReranker.compute_score)가 아직 이를 호출해 AttributeError.
+                    # 임베딩만 쓰면 5.x도 동작하지만 리랭킹이 깨진다. (2026-08-06 3090 실측)

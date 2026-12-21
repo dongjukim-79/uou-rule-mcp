@@ -1,0 +1,10 @@
+# 매월 1일 02:00 전수 점검 — 같은 날 00:30 매일 갱신(최대 50분)이 끝난 뒤
+[Unit]
+Description=Monthly UOU rule full verification
+
+[Timer]
+OnCalendar=*-*-01 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

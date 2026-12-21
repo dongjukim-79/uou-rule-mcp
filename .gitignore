@@ -1,0 +1,21 @@
+# 비밀정보
+.env
+.env.*
+!.env.example
+
+# 파이썬
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 수집·색인 산출물 — 저장소에 올리지 않는다(규정 데이터는 각자 수집)
+data/
+deploy/qdrant_storage/
+
+# 기타
+*.log
+*.tmp
+*.bak
+.DS_Store
+.public-export

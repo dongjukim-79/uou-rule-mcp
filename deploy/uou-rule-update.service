@@ -1,0 +1,16 @@
+# 규정 자동 갱신 (systemd user 유닛) — ~/.config/systemd/user/ 로 복사
+# 매일 실행: uou-rule-update.timer / 월 1회 전수: uou-rule-update-full.timer
+[Unit]
+Description=UOU Rule daily change detection and incremental update
+After=network-online.target
+# 실패를 사람에게 알린다 — 로그에만 남기면 아무도 모른다.
+OnFailure=uou-rule-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv/bin/python -m updater.run_update
+# 00:30(+지터 5분)에 시작해도 01:25 전에 끝나게 한다 — 02:00 full 타이머와 겹치지 않도록.
+# 주의: systemd는 지시어와 같은 줄의 뒤쪽 주석을 지원하지 않는다. 값 뒤에 #을 붙이면
+# 줄 전체가 파싱 실패로 버려지고 조용히 기본값(oneshot은 infinity)이 된다(2026-08-08 실측).
+TimeoutStartSec=3000

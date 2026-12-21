@@ -1,0 +1,12 @@
+# 매일 00:30 변경 감지 (변경 없으면 10초 안에 끝남)
+# 2026-09-25 시간표 조정: 매일 갱신 00:30 → 월간 전수 02:00 → 별표 링크 05:00 → OS 업데이트 07시대
+[Unit]
+Description=Daily UOU rule update check
+
+[Timer]
+OnCalendar=*-*-* 00:30:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

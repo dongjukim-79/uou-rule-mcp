@@ -1,0 +1,12 @@
+# 매일 05:00 — 매일 갱신(00:30)·월간 전수(02:00) 뒤, 업무 시간 전에 복구를 끝낸다.
+# 월간 전수가 길어져 겹치면 갱신 잠금이 풀릴 때까지 기다린다(check_annex_links).
+[Unit]
+Description=Daily UOU rule annex link check
+
+[Timer]
+OnCalendar=*-*-* 05:00:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,15 @@
+# 별표 링크 점검 (systemd user 유닛) — ~/.config/systemd/user/ 로 복사
+# 규정관리시스템이 개정 이력 없이 별표 파일만 교체하면 첨부 번호가 바뀌어 옛 링크가 죽는다.
+# 죽은 링크가 있으면 해당 규정만 재수집하고, 복구하지 못하면 OnFailure로 알림이 나간다.
+[Unit]
+Description=UOU Rule annex link check and repair
+After=network-online.target
+OnFailure=uou-rule-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv/bin/python -m updater.check_annex_links
+# 점검만이면 수 초지만, 복구가 걸리면 재수집 + 정렬 복원(hwp5html, 큰 표 하나에 약 10분,
+# 상한 1200초)을 거친다. 파일 두 개가 겹쳐도 끝나도록 갱신 서비스와 같은 값을 준다.
+TimeoutStartSec=3000

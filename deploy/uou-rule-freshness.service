@@ -1,0 +1,11 @@
+# 색인 신선도 점검 — 원인이 무엇이든 "결과가 안 나왔다"를 잡아내는 마지막 그물.
+# 실패하면 OnFailure로 알림이 나간다.
+[Unit]
+Description=UOU Rule index freshness check
+OnFailure=uou-rule-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv/bin/python -m updater.check_freshness
+TimeoutStartSec=300

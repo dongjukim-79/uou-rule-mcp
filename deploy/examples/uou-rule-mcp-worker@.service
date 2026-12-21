@@ -1,0 +1,27 @@
+[Unit]
+Description=UOU Rule MCP worker (port %i)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=nvidia-mps.service
+After=nvidia-mps.service
+StartLimitIntervalSec=600
+StartLimitBurst=20
+
+[Service]
+WorkingDirectory=@REPO@
+# %i(포트)로 인스턴스를 구분한다. os.environ이 .env보다 우선하므로 MCP_PORT가 덮어써진다.
+Environment=MCP_PORT=%i
+Environment=RERANK_BATCH=2
+Environment=CUDA_MPS_PIPE_DIRECTORY=%h/.cache/nvidia-mps
+Environment=CUDA_MPS_LOG_DIRECTORY=%h/.cache/nvidia-mps-log
+ExecStartPre=@REPO@/deploy/wait-for-qdrant.sh
+ExecStart=@REPO@/.venv/bin/python -m mcp_server.server
+Restart=always
+RestartSec=10
+TimeoutStartSec=300
+# 워커당 실측 RSS 약 3.2GB — 여유를 두되 폭주는 막는다
+MemoryHigh=6G
+MemoryMax=8G
+
+[Install]
+WantedBy=default.target
