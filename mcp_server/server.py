@@ -337,6 +337,7 @@ def main():
     n_rules = sum(1 for r in store.rules.values() if not r.get("repealed"))
     stats = {"rules": n_rules}
     contact = (env.get("GUIDE_CONTACT_NAME", ""), env.get("GUIDE_CONTACT_EMAIL", ""))
+    links = {"project": env.get("GUIDE_PROJECT_URL", ""), "docs": env.get("GUIDE_DOCS_URL", "")}
 
     def connector_url_for(request) -> str:
         base = public_url
@@ -348,7 +349,7 @@ def main():
         return f"{base}{path}/mcp"
 
     async def guide_page(request):
-        return HTMLResponse(render_guide(connector_url_for(request), stats, contact))
+        return HTMLResponse(render_guide(connector_url_for(request), stats, contact, links))
 
     for p in (f"{path}", f"{path}/"):
         mcp.custom_route(p, methods=["GET"])(guide_page)

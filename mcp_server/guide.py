@@ -17,7 +17,7 @@ TOOLS = [
 ]
 
 # 하단 표기용. 갱신 시각은 deploy/uou-rule-update.timer(OnCalendar=*-*-* 00:30:00)와 맞춘다.
-PAGE_CREATED = "2026-09-16"
+PAGE_CREATED = "2026-12-21"
 UPDATE_TIME = "00:30"
 
 EXAMPLES = [
@@ -29,8 +29,43 @@ EXAMPLES = [
 ]
 
 
-def render_guide(connector_url: str, stats: dict, contact: tuple[str, str] = ("", "")) -> str:
-    """contact: (이름, 이메일) — .env GUIDE_CONTACT_NAME·GUIDE_CONTACT_EMAIL. 비어 있으면 표시하지 않는다."""
+def _links_section(links: dict) -> str:
+    """'더 알아보기' 칸 — .env GUIDE_PROJECT_URL(소스 저장소)·GUIDE_DOCS_URL(웹 매뉴얼).
+    둘 다 비어 있으면 칸을 만들지 않는다. 보고서는 웹 매뉴얼의 reports/ 아래에 있다고 본다."""
+    project = (links or {}).get("project", "").strip()
+    docs = (links or {}).get("docs", "").strip().rstrip("/")
+    if not project and not docs:
+        return ""
+    e = html.escape
+    rows = []
+    if docs:
+        rows.append(f'''<p><b>검색 성능</b> — 737문항 × 9개 AI 모델로 측정했습니다. 정답 조문이 검색 상위 5위 안에
+    드는 비율 <b>99.6%</b>, 규정명을 준 질문은 모든 모델이 98~99% 정확히 인용했습니다.
+    두 규정에 걸친 질문은 "관련 규정을 모두 찾아줘"라고 하면 더 정확합니다.
+    <a href="{e(docs)}/evaluation.html" target="_blank" rel="noopener">성능 요약 보기</a></p>
+    <p><b>벤치마크 보고서</b> —
+    <a href="{e(docs)}/reports/bench-10.html" target="_blank" rel="noopener">10문항</a> ·
+    <a href="{e(docs)}/reports/bench-100.html" target="_blank" rel="noopener">100문항</a> ·
+    <a href="{e(docs)}/reports/bench-737.html" target="_blank" rel="noopener">737문항 × 9모델</a> ·
+    <a href="{e(docs)}/reports/bench-737-all-answers.html" target="_blank" rel="noopener">737문항 전체 문답</a>
+    <span style="color:var(--muted-60);font-size:13px">(13MB)</span></p>
+    <p><b>웹 매뉴얼</b> — <a href="{e(docs)}/" target="_blank" rel="noopener">이용 안내·어떻게 만들었나</a></p>''')
+    if project:
+        rows.append(f'''<p><b>GitHub</b> — <a href="{e(project)}" target="_blank" rel="noopener">{e(project)}</a>
+    <span style="color:var(--muted-60);font-size:13px">(소스 코드·평가 자료. 이 커넥터 주소는 들어 있지 않습니다)</span></p>''')
+    return f'''<section>
+  <h2><span class="no">05</span>더 알아보기</h2>
+  <div class="card">
+    {"".join(rows)}
+  </div>
+</section>
+'''
+
+
+def render_guide(connector_url: str, stats: dict, contact: tuple[str, str] = ("", ""),
+                 links: dict | None = None) -> str:
+    """contact: (이름, 이메일) — .env GUIDE_CONTACT_NAME·GUIDE_CONTACT_EMAIL. 비어 있으면 표시하지 않는다.
+    links: {"project": 소스 저장소 주소, "docs": 웹 매뉴얼 주소} — 비어 있으면 '더 알아보기' 칸을 뺀다."""
     name, email = (contact or ("", ""))
     if email:
         contact_html = f' · 문의: {html.escape(name or email)} (<a href="mailto:{html.escape(email)}">{html.escape(email)}</a>)'
@@ -45,6 +80,7 @@ def render_guide(connector_url: str, stats: dict, contact: tuple[str, str] = (""
     tool_rows = "\n".join(
         f'<tr><td><code>{n}</code></td><td>{d}</td></tr>' for n, d in TOOLS)
     example_chips = "\n".join(f'<span class="chip">{q}</span>' for q in EXAMPLES)
+    more = _links_section(links or {})
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -206,8 +242,8 @@ def render_guide(connector_url: str, stats: dict, contact: tuple[str, str] = (""
   </div>
 </section>
 
-<section>
-  <h2><span class="no">05</span>유의사항</h2>
+{more}<section>
+  <h2><span class="no">{"06" if more else "05"}</span>유의사항</h2>
   <div class="notes">
     <p><span class="badge">중요</span><b>이 주소는 비공개입니다.</b> URL 자체가 접근 키이므로
     게시판·단체 채팅방 등 공개된 곳에 올리지 말아 주세요.</p>
