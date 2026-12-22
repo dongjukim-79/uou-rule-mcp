@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이용 안내 · 울산대학교 규정 검색 MCP 서버</title>
+<style>
+:root{--b:#00427a;--t:#1d2430;--m:#5b6573;--l:#e3e7ec;--bg:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
+"Noto Sans KR",sans-serif;color:var(--t);line-height:1.7;background:#fff}
+header{background:var(--b);color:#fff;padding:18px 24px}header a{color:#fff;text-decoration:none}
+header .t{font-size:1.15rem;font-weight:700}header nav{margin-top:6px;font-size:.95rem}
+header nav a{margin-right:18px;opacity:.85}header nav a.on{opacity:1;border-bottom:2px solid #fff}
+main{max-width:880px;margin:0 auto;padding:28px 24px 64px}
+h1,h2,h3{line-height:1.35;color:var(--b)}h1{font-size:1.7rem}h2{border-bottom:1px solid var(--l);padding-bottom:6px;margin-top:2.2em}
+a{color:#0b5cad}code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1f2630;color:#e8edf3;padding:14px 16px;border-radius:8px;overflow:auto;line-height:1.5}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95em}
+th,td{border:1px solid var(--l);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--bg)}
+blockquote{margin:1em 0;padding:10px 16px;background:#fff8e6;border-left:4px solid #e0a800;color:#4a3d10}
+blockquote p{margin:.3em 0}footer{color:var(--m);font-size:.85rem;text-align:center;padding:24px;border-top:1px solid var(--l)}
+</style></head>
+<body><header><div class="t"><a href="index.html">울산대학교 규정 검색 MCP 서버</a></div><nav><a href="index.html" class=on>이용 안내</a><a href="how-it-was-built.html">어떻게 만들었나</a><a href="evaluation.html">검색 성능</a><a href="self-hosting.html">직접 운영하기</a><a href="install.html">설치 안내</a><a href="https://github.com/dongjukim-79/uou-rule-mcp">GitHub 저장소</a></nav></header>
+<main><h1 id="mcp">울산대학교 규정 검색 MCP — 이용 안내</h1>
+<p>울산대학교 <a href="https://rule.ulsan.ac.kr">규정관리시스템</a>의 <strong>현행 규정 전체</strong>(학교법인 정관부터 학칙·인사·연구·위원회
+규정, 별표·서식까지 약 310건)를 조문 단위로 검색하는 MCP(Model Context Protocol) 서비스입니다.
+Claude에 <strong>커넥터로 연결</strong>하면 규정에 관한 질문에 <strong>근거 조문과 원문 링크</strong>를 붙여 답합니다.</p>
+<p>이 페이지는 운영 중인 규정 MCP 서비스의 <strong>커넥터 주소를 공유받은 분</strong>이 연결하고 사용하는 방법을 안내합니다.
+따로 프로그램을 설치할 필요가 없습니다.</p>
+<blockquote>
+<p><strong>비공식 도구입니다.</strong> 답변은 검색을 돕는 참고 자료이며, 효력이 있는 것은 규정관리시스템의 원문입니다.
+규정 해석·적용이 중요한 사안은 반드시 원문으로 확인하십시오.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>더 읽을거리</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="how-it-was-built.html">어떻게 만들었나</a></td>
+<td>설계 결정, 수집·청킹·검색 구조, 운영하며 고친 것</td>
+</tr>
+<tr>
+<td><a href="evaluation.html">검색 성능</a></td>
+<td>737문항 × 9개 AI 모델 벤치마크와 검색 정확도</td>
+</tr>
+<tr>
+<td>벤치마크 보고서 원문</td>
+<td><a href="reports/bench-10.html">10문항</a> · <a href="reports/bench-100.html">100문항</a> · <a href="reports/bench-737.html">737문항 × 9모델</a> · <a href="reports/bench-737-all-answers.html">737문항 전체 문답</a></td>
+</tr>
+<tr>
+<td>사용 안내 영상</td>
+<td><a href="video/hackathon-guide.html">해커톤 사용 안내 모션그래픽 (약 3분 30초, 음성)</a> — 연결·질문·결과물에 붙이기</td>
+</tr>
+<tr>
+<td><a href="self-hosting.html">직접 운영하기</a></td>
+<td>같은 서비스를 직접 띄우려는 분(이용자는 필요 없음)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 커넥터 주소 받기</h2>
+<p>커넥터 주소는 이 서비스를 공유해 준 분(운영자)에게 받습니다. 형식은 다음과 같습니다.</p>
+<pre><code>https://&lt;서버 주소&gt;/&lt;비밀 경로&gt;/mcp
+</code></pre>
+<ul>
+<li><strong>주소 자체가 접근 키입니다.</strong> 별도 로그인은 없고, 주소를 아는 사람은 누구나 쓸 수 있습니다.
+  게시판·단체 채팅방 등 공개된 곳에 올리지 마십시오. 이 저장소에도 주소는 적지 않습니다.</li>
+<li>주소 끝의 <code>/mcp</code>를 뺀 주소를 브라우저로 열면 <strong>이용 안내 페이지</strong>가 나옵니다(주소 복사 버튼 포함).</li>
+</ul>
+<h2 id="2-claude">2. Claude에 연결하기</h2>
+<h3 id="claude-claudeai">Claude 웹(claude.ai)·데스크톱 앱</h3>
+<ol>
+<li>Claude에서 <strong>설정 → 커넥터(Connectors) → 커스텀 커넥터 추가</strong>를 엽니다.</li>
+<li>이름에 <code>울산대 규정</code>, URL에 받은 커넥터 주소를 붙여넣고 <strong>추가</strong>를 누릅니다.</li>
+<li>새 대화를 시작하면 바로 쓸 수 있습니다. 대화 입력창의 도구 메뉴에서 커넥터가 켜져 있는지 확인하십시오.</li>
+</ol>
+<p>메뉴 이름과 위치는 Claude 버전에 따라 조금 다를 수 있습니다. 조직(팀) 요금제에서는 관리자만
+커스텀 커넥터를 추가할 수 있도록 설정되어 있을 수 있습니다.</p>
+<h3 id="claude-code">Claude Code (터미널)</h3>
+<pre><code class="language-bash">claude mcp add --transport http uou-rules &quot;&lt;받은 커넥터 주소&gt;&quot;
+</code></pre>
+<p>등록한 뒤 <code>claude mcp list</code>에서 <code>uou-rules</code>가 연결됨(connected)으로 나오면 됩니다.</p>
+<h3 id="mcp_1">그 밖의 MCP 클라이언트</h3>
+<p><strong>Streamable HTTP</strong> 방식의 원격 MCP 서버를 지원하는 클라이언트라면 커넥터 주소를 서버 URL로 넣으면 됩니다.
+인증 설정은 필요 없습니다. 어떤 AI 모델로 쓰느냐에 따라 답의 품질이 달라집니다 — <a href="evaluation.html">검색 성능</a> 참고.</p>
+<h2 id="3">3. 이렇게 질문하세요</h2>
+<p>등록한 뒤에는 규정에 관해 그냥 물어보면 됩니다. Claude가 관련 조문을 찾아 인용하며 답합니다.</p>
+<ul>
+<li>일반휴학은 최대 몇 학기까지 가능해?</li>
+<li>교원 연구년 신청 자격 조건을 알려줘</li>
+<li>연구비 관리 규정에서 연구활동비 사용 기준 찾아줘</li>
+<li>대학원 학위논문 제출 자격시험 규정은?</li>
+<li>교원인사위원회는 어떻게 구성돼? 근거 조문도 보여줘</li>
+</ul>
+<p>더 정확한 답을 얻는 요령:</p>
+<ul>
+<li><strong>규정 이름이나 조문 번호를 알면 같이 말하십시오.</strong> (예: "학칙 제30조", "위임전결규정 별표")</li>
+<li><strong>조직·신분을 밝히십시오.</strong> 위임전결표처럼 부서마다 표가 따로 있는 별표는 같은 업무가 여러 부서에
+  나옵니다. "○○팀 기준으로"처럼 말하면 그 부서의 표로 답합니다.</li>
+<li><strong>두 규정에 걸친 질문은 "관련 규정을 모두" 찾아 달라고 하십시오.</strong> 벤치마크에서 AI가 가장 자주 놓친 것이
+  두 번째 근거 조문이었습니다.</li>
+<li>답변에 붙은 <strong>원문 링크</strong>로 조문을 직접 확인하십시오.</li>
+</ul>
+<h2 id="4">4. 제공 도구</h2>
+<p>Claude가 질문에 맞춰 알아서 고릅니다. 직접 이름을 부를 필요는 없습니다.</p>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_rule</code></td>
+<td>자연어 질문으로 조문·별표 검색 (하이브리드 검색 + 리랭킹)</td>
+</tr>
+<tr>
+<td><code>get_provision</code></td>
+<td>조문 하나의 전문 (앞뒤 조문 포함 가능)</td>
+</tr>
+<tr>
+<td><code>list_rules</code></td>
+<td>규정 목록·이름 검색</td>
+</tr>
+<tr>
+<td><code>get_rule_full</code></td>
+<td>규정 전문 (긴 규정은 나눠서)</td>
+</tr>
+<tr>
+<td><code>get_rule_history</code></td>
+<td>제정·개정 연혁</td>
+</tr>
+<tr>
+<td><code>get_annexes</code></td>
+<td>별표·별지서식 (Markdown 변환본)</td>
+</tr>
+</tbody>
+</table>
+<p>모든 결과에는 규정관리시스템의 <strong>원문 주소</strong>가 붙습니다.</p>
+<h2 id="5">5. 알아 두실 점</h2>
+<ul>
+<li><strong>갱신</strong>: 매일 새벽 규정관리시스템의 개정·제정을 확인해 반영합니다. 개정 직후 하루 정도는 이전 조문이
+  나올 수 있습니다.</li>
+<li><strong>별표·서식</strong>: HWP 첨부를 글자로 변환한 것이라 표가 복잡하면 칸 대응이 깨질 수 있습니다. 결재권자처럼
+  표의 표시(○)를 읽어야 하는 답은 원문 첨부로 확인하십시오(답변에 그런 안내가 붙습니다).</li>
+<li><strong>연결이 안 될 때</strong>: 주소 끝이 <code>/mcp</code>인지, 앞뒤에 공백이 들어가지 않았는지 확인하십시오. 그래도 안 되면
+  서버 점검 중일 수 있으니 주소를 받은 운영자에게 문의하십시오.</li>
+<li><strong>질문 기록</strong>: 운영자는 서비스 개선을 위해 도구 호출 기록(검색어 포함)을 남길 수 있습니다.
+  개인정보나 민감한 내용은 질문에 넣지 마십시오.</li>
+</ul>
+<h2 id="_1">직접 운영하려면</h2>
+<p>이 저장소에는 서비스의 소스 코드가 함께 들어 있습니다(규정 데이터는 없음). 다른 기관이나 개인이
+같은 서비스를 직접 띄우려면 <a href="self-hosting.html">직접 운영하기</a>와 <a href="install.html">설치 안내</a>를 보십시오.
+공유받은 주소로 쓰는 분은 설치할 필요가 없습니다.</p>
+<p>웹 매뉴얼: https://dongjukim-79.github.io/uou-rule-mcp/</p>
+<h2 id="_2">라이선스</h2>
+<p>코드는 <a href="https://github.com/dongjukim-79/uou-rule-mcp/blob/main/LICENSE">MIT 라이선스</a>입니다.
+이 라이선스는 <strong>코드에만</strong> 적용됩니다. 규정 원문의 출처와 권리는 울산대학교에 있습니다.</p>
+<!-- family:start -->
+<h2 id="_3">함께 만든 도구</h2>
+<p>같은 제작자(Kim DongJu)가 만들어 공개한 도구입니다.</p>
+<ul>
+<li><strong><a href="https://github.com/dongjukim-79/uwin-mcp-dist">UWIN MCP</a></strong> — UWIN ERP 업무를 AI 앱에 말로 시키는 자동화 도구 — 품의·예산·출장 등 저장까지 · <a href="https://dongjukim-79.github.io/uwin-mcp-dist/intro.html">소개 페이지</a></li>
+<li><strong><a href="https://github.com/dongjukim-79/pseudonymizer-mcp">가명화 MCP</a></strong> — 생성형 AI로 민감자료를 다룰 때 개인정보를 내 PC에서 가역 가명화하는 엔진 + MCP 서버 · <a href="https://dongjukim-79.github.io/pseudonymizer-mcp/">소개 페이지</a></li>
+<li><strong><a href="https://github.com/dongjukim-79/UOU_Event_Helper">행사의 여왕</a></strong> — 학교 행사(세미나·공유회·경진대회)의 행정 산출물을 계획부터 결과보고까지 만드는 로컬 웹앱</li>
+<li><strong><a href="https://github.com/dongjukim-79/uou-design-md">UOU 디자인 문법 (정본)</a></strong> — 울산대 업무용 화면·문서·홍보물 디자인 규칙(DESIGN-UOU.md)과 학교 로고 SVG</li>
+<li><strong><a href="https://github.com/dongjukim-79/uou-design-ulrinee-classic">UOU 디자인 문법 · 울리니 공식형</a></strong> — 정본 디자인 문법 + 공식 마스코트 울리니(공식형)</li>
+<li><strong><a href="https://github.com/dongjukim-79/uou-design-ulrinee-modern">UOU 디자인 문법 · 울리니 모던형</a></strong> — 모던형 디자인 문법 + 공식 마스코트 울리니</li>
+</ul>
+<!-- family:end --></main>
+<footer>비공식 도구 · 코드 MIT 라이선스 · 규정 원문의 권리는 울산대학교에 있습니다</footer>
+</body></html>

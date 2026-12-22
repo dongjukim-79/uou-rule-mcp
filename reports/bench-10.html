@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>울산대학교 규정 검색 MCP — 모델 벤치마크 리포트</title>
+<style>
+:root { --primary:#006B3C; --deep:#004D2B; --ink:#1A1A1A; --body:#222; --m60:#666;
+  --hair:#E5E5E5; --warm:#F7F7F5; --pearl:#FAFAFA; --yellow:#F2A900; }
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--body);
+  font-family:Pretendard,"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif;
+  font-size:15px;line-height:1.7;letter-spacing:-0.3px}
+.hero{background:var(--deep);color:#fff;padding:64px 32px}
+.hero-in{max-width:920px;margin:0 auto}
+.hero .wm{font-size:13px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:16px}
+.hero h1{font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-0.64px;margin:0 0 12px}
+.hero .lead{font-size:17px;color:rgba(255,255,255,.92);max-width:700px;margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 32px 80px}
+section{padding-top:48px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.44px;color:var(--ink);margin:0 0 16px}
+h2 .no{color:var(--primary);font-weight:700;margin-right:8px}
+h3{font-size:18px;font-weight:600;color:var(--ink);margin:20px 0 8px}
+.card{background:#fff;border:1px solid var(--hair);border-radius:8px;padding:24px}
+.card+.card{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--hair);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--pearl);font-weight:600;color:var(--ink);font-size:13px}
+td.n{text-align:center}
+tr.hl td{background:#EDF5F0;font-weight:600}
+.badge{display:inline-block;background:var(--yellow);color:var(--ink);font-size:11px;
+  font-weight:700;border-radius:2px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.notes{background:var(--warm);border:1px solid var(--hair);border-radius:8px;padding:18px 24px}
+.qcard{background:#fff;border:1px solid var(--hair);border-radius:8px;padding:20px 24px;margin-top:12px}
+.qcard h4{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 4px}
+.qcard .meta{font-size:13px;color:var(--m60);margin:0 0 10px}
+details{border:1px solid var(--hair);border-radius:6px;margin:8px 0;background:var(--pearl)}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--primary)}
+summary .t{color:var(--m60);font-weight:400;font-size:13px;margin-left:6px}
+.ans{padding:4px 18px 14px;background:#fff;border-top:1px solid var(--hair);overflow-x:auto}
+.ans table{font-size:13px;margin:8px 0}
+.ans blockquote{border-left:3px solid var(--primary);margin:8px 0;padding:2px 14px;color:var(--m60)}
+.ans code{background:var(--pearl);border:1px solid var(--hair);padding:0 5px;border-radius:2px;font-size:.9em}
+.ans pre{background:var(--pearl);border:1px solid var(--hair);padding:10px;border-radius:6px;overflow-x:auto}
+ul{margin:8px 0;padding-left:22px}
+b,strong{font-weight:600;color:var(--ink)}
+.fine{font-size:12px;color:var(--m60);border-top:1px solid var(--hair);margin-top:48px;padding-top:14px}
+@media(max-width:640px){.hero{padding:48px 20px}.hero h1{font-size:26px}.wrap{padding:0 20px 48px}}
+</style></head><body><p style="margin:12px auto;max-width:960px;padding:10px 14px;background:#fff8e6;border-left:4px solid #e0a800;font-size:13px">공개판 안내: 규정관리시스템 외부 목록에 공개되지 않는 규정(보수 규정)에 관한 문항 카드 0개와 표의 행 0개를 지웠습니다. 집계 수치는 원래 측정값 그대로입니다.</p>
+
+<div class="hero"><div class="hero-in">
+<div class="wm">UNIVERSITY OF ULSAN · 울산대학교 AI TF</div>
+<h1>규정 검색 MCP 모델 벤치마크 리포트</h1>
+<p class="lead">동일한 규정 검색 MCP 서버(조문 9,434청크)에 6개 모델을 연결해 10문항으로
+답변 품질을 비교했다. 로컬 LLM(gemma-4)과 Claude 4종의 실전 조건 비교. 2026-08-07.</p>
+</div></div>
+<div class="wrap">
+
+<section><h2><span class="no">01</span>요약</h2>
+<div class="card">
+<table>
+<tr><th>모델</th><th>정답 /20</th><th>인용 /20</th><th>완결성 /20</th><th>총점 /60</th><th>환각</th></tr>
+<tr class=hl><td>Claude Fable 5</td><td class=n>20</td><td class=n>20</td><td class=n>20</td><td class=n><b>60</b></td><td class=n>0</td></tr>
+<tr><td>Claude Opus 5</td><td class=n>20</td><td class=n>20</td><td class=n>20</td><td class=n><b>60</b></td><td class=n>0</td></tr>
+<tr><td>Claude Sonnet 5</td><td class=n>20</td><td class=n>20</td><td class=n>20</td><td class=n><b>60</b></td><td class=n>0</td></tr>
+<tr><td>Claude Haiku 4.5</td><td class=n>20</td><td class=n>19</td><td class=n>20</td><td class=n><b>59</b></td><td class=n>0</td></tr>
+<tr><td>gemma-4-26b-a4b</td><td class=n>19</td><td class=n>18</td><td class=n>19</td><td class=n><b>56</b></td><td class=n>0</td></tr>
+<tr><td>Solar Pro4 (Upstage)</td><td class=n>20</td><td class=n>19</td><td class=n>20</td><td class=n><b>59</b></td><td class=n>0</td></tr>
+</table>
+<p>채점: 문항당 정답·인용·완결성 각 0~2점(가채점 Claude, 사용자 검수 확정).
+<b>6개 모델 전부 사실관계 오류·환각 0건</b> — 검색(Recall@5 1.0)이 정답 조문을 정확히
+공급하면 모델 간 차이는 정답 여부가 아니라 <b>답의 깊이·인용 체계·응답 스타일</b>에서
+발생한다. 로컬 26B 모델(gemma-4)도 사실 정확성에서는 Claude와 대등했고, 상위 근거 조항
+제시·교차 검증 습관에서 차이가 났다.</p>
+</div></section>
+
+<section><h2><span class="no">02</span>벤치 설계</h2>
+<div class="card">
+<ul>
+<li><b>검색 서버</b>: 동일 MCP(BGE-M3 하이브리드 + 리랭커, RTX 3090). 서버 검색 지표
+  Recall@5 <b>1.0</b>, MRR <b>0.944</b> (9문항 자동 평가) — 인덱스 품질은 모델과 무관하게 검증됨.</li>
+<li><b>질문셋</b>: 10문항 = 단일 조문 4 · 복수 규정 결합 3 · 별표 1 · 개정연혁 1 · 목록조회 1.
+  정답 조문 라벨은 원문 청크와 사전 대조.</li>
+<li><b>Claude 4종</b>: 동일한 Claude Code CLI 하네스(비대화형, 프로젝트 MCP만 노출되도록
+  --strict-mcp-config 격리). Haiku는 계정 커넥터 중복 노출로 초회 실행이 오염되어 격리 후
+  전체 재실행(오염본 별도 보존, 타 3종은 오염 호출 0회로 조건 동일).</li>
+<li><b>gemma-4-26b-a4b</b>: 로컬 GPU 서버(NVIDIA GB10), 자체 Python 하네스(OpenAI 호환, temperature 0.2) —
+  "각자의 실전 조건" 비교임을 명시.</li>
+</ul>
+</div></section>
+
+<section><h2><span class="no">03</span>감점 및 관찰</h2>
+<div class="card">
+<h3>문항별 감점·메모 (만점 항목은 생략)</h3><h3>Q2 (졸업학점)</h3><p>gemma 인용 1 — 정답 라벨인 학칙 제43조를 인용하지 않고 학사운영 규정 제99조·별표3 경유로만 답함(내용 자체는 정확, 의학 150학점 미언급). sonnet 메모 — &quot;간호학 135~140 학년도별 편차(판본 상이)&quot; 표현은 별표 판본 차이를 반영한 것으로 확인.</p><h3>Q5 (휴학 절차)</h3><p>solar 인용 1 — 학사운영 규정 제6조와 일반대학원 학칙 제14조는 정확히 인용했으나 학부 휴학의 상위 근거인 학칙 제20조를 빠뜨림(절차·차이 설명 자체는 정확하고 표로 대비까지 제시).</p><h3>Q6 (장학금 근거)</h3><p>gemma 정답 1·완결성 1 — 질문의 핵심인 상위 근거(학칙 제68조, 일반대학원 학칙 제27조)를 누락하고 하위 규정(3-4-3, 3-4-4)만 제시. Claude 4종은 모두 상위 학칙 조항 + 하위 규정 체계까지 제시.</p><h3>Q9 (학칙 최근 시행일)</h3><p>haiku 인용 1 — 최종 답(2026-03-01)은 정확하나 &quot;부칙 125에서 2025년 3월 1일 시행 조항과 이후 개정사항 반영&quot;이라는 근거 서술이 어색함(부칙 125는 직전 개정본의 시행일 조항). gemma 인용 1 — 날짜만 제시, 확인 근거(연혁 조회) 미표시.</p>
+<h3>모델별 정성 평가</h3>
+<ul>
+<li><b>Opus 5</b> — 가장 철저(상위-하위 규정 체계, 예외·단서, 연도별 별표까지). 최다 턴·최장
+  응답. 추가 인용 전수 검증 결과 모두 원문 일치.</li>
+<li><b>Fable 5</b> — Opus급 충실도에 더 간결한 편집. 종합 균형 최상.</li>
+<li><b>Sonnet 5</b> — 정확·간결·최단 응답(평균 23.2초). 실용 가성비 우수.</li>
+<li><b>Haiku 4.5</b> — 정답률 동일. 다만 도구 사용 습관이 상대적으로 불안정(3문항에서 curl
+  우회 시도 후 MCP 복귀).</li>
+<li><b>Solar Pro4 (Upstage)</b> — 총점 59로 Haiku와 동률이며, <b>평균 6.5초로 전
+  모델 중 가장 빠르다</b>(Sonnet의 1/4). 표 대비·조문 직접 인용이 안정적이고 환각 0.
+  상위 근거 조항을 한 건(Q5 학칙 제20조) 놓친 것이 유일한 감점이다.</li>
+<li><b>gemma-4-26b-a4b</b> — 전 문항 사실 정확·환각 0으로 로컬 26B급으로는 인상적.
+  최소 도구 호출(1~2회)·최소 답변 경향이라 교차 검증과 근거 체계 제시가 약점.</li>
+</ul>
+<div class="notes"><span class="badge">검증</span>모델들이 라벨 외에 추가 인용한 주장
+4건(공대 137학점, 계약학과 120학점, 정관 제53조, 연구년 점수표, 연도별 입학정원)을 원문과
+전수 대조한 결과 모두 일치 — <b>부록 포함 전 범위에서 환각 0건 확정.</b></div>
+</div></section>
+
+<section><h2><span class="no">04</span>결론</h2>
+<div class="card">
+<p><b>검색전용 아키텍처의 타당성이 벤치로 확인됐다.</b> 조문을 정확히 공급하면 어떤
+클라이언트 모델이든 환각 없이 답했고, 품질 서열은 Fable ≈ Opus ≥ Sonnet > Haiku ≈ Solar Pro4 > gemma
+순이나 격차는 작다. 실사용 권장: TF 위원(Claude 커넥터)은 현행 구성 그대로, 로컬 전용
+환경에서는 gemma-4로도 사실 정확성 기준 실용 수준이며, 중요한 판단에는 근거 조항 제시가
+충실한 Claude 계열을 권장한다. 문항 수(10)가 작아 미세 서열은 참고용이며, 필요시 10문항씩
+증분 확장한다.</p>
+</div></section>
+
+<section><h2><span class="no">05</span>부록 — 문항·모델별 답변 전문</h2>
+<p style="color:var(--m60);font-size:13px">모델명을 누르면 답변 원문이 펼쳐집니다.
+답변은 실행 결과 그대로이며 편집하지 않았습니다.</p>
+<div class="qcard">
+<h4>Q1. 학부생 일반휴학은 1회에 최대 몇 학기까지, 재적기간 중 통산 몇 학기까지 가능한가?</h4>
+<p class="meta">유형: single · 정답 조문: 3-3-1 제7조, 2-1-1 제21조 · 기대 답: 1회 2개 학기 초과 불가, 통산 6개 학기 초과 불가 (학사운영 규정 제7조 / 학칙 제21조)</p>
+<details><summary>Claude Fable 5 <span class="t">17.3s</span></summary>
+<div class="ans"><p><strong>학부생 일반휴학은 1회에 2개 학기까지, 재적기간 중 통산 6개 학기까지 가능합니다.</strong></p>
+<p>근거 조문:</p>
+<ul>
+<li><strong>울산대학교 학칙 제21조(휴학기간) 제1항</strong>: "휴학기간은 1회에 2개 학기를 초과하지 못하며, 재적기간 중 통산 6개 학기를 초과할 수 없다. 단, 병역으로 인한 휴학은 1회에 2개 학기를 초과하여 휴학할 수 있다."</li>
+<li><strong>학사운영 규정(3-3-1) 제7조(일반휴학 기간) 제1항</strong>: "휴학기간은 1회에 2개 학기를 초과하지 못하며 재적기간 중 통산 6개 학기를 초과하여 휴학할 수 없다."</li>
+</ul>
+<p>참고로, 다음 사유의 휴학기간은 위 통산 6개 학기에 산입되지 않습니다(학사운영 규정 제7조 제2항, 학칙 제21조 제2항):</p>
+<ul>
+<li>질병: 2개 학기(수업일수 3분의 1 이상 결석이 불가피하다고 인정될 경우에 한함)</li>
+<li>창업: 4개 학기</li>
+<li>임신·출산·육아: 자녀 1인에 대하여 4개 학기</li>
+<li>학사유급으로 이수학기를 맞추기 위한 휴학: 유급한 학기의 다음 학기</li>
+<li>병역(학칙 제21조 제2항 제1호): 군입대 학기부터 제대 후 복학 학기의 직전 학기까지</li>
+<li>기타 총장이 인정하는 사유: 인정 기간</li>
+</ul></div></details><details><summary>Claude Opus 5 <span class="t">22.3s</span></summary>
+<div class="ans"><h2>답변</h2>
+<p><strong>1회 최대 2개 학기, 재적기간 중 통산 최대 6개 학기</strong>입니다.</p>
+<h3>근거 조문</h3>
+<p><strong>「울산대학교 학칙」(2-1-1) 제21조(휴학기간) 제1항</strong></p>
+<blockquote>
+<p>휴학기간은 1회에 2개 학기를 초과하지 못하며, 재적기간 중 통산 6개 학기를 초과할 수 없다. 단, 병역으로 인한 휴학은 1회에 2개 학기를 초과하여 휴학할 수 있다.</p>
+</blockquote>
+<p><strong>「학사운영 규정」(3-3-1) 제7조(일반휴학 기간) 제1항</strong></p>
+<blockquote>
+<p>휴학기간은 1회에 2개 학기를 초과하지 못하며 재적기간 중 통산 6개 학기를 초과하여 휴학할 수 없다.</p>
+</blockquote>
+<h3>함께 알아두실 점 — 위 기간에 산입되지 않는 휴학</h3>
+<p>학사운영 규정 제7조 제2항 및 학칙 제21조 제2항에 따라, 다음 사유의 휴학기간은 위 1회 2개 학기·통산 6개 학기에 <strong>산입하지 않습니다</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>사유</th>
+<th>불산입 기간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>병역 (학칙 제21조②1)</td>
+<td>군입대한 학기부터(입대 학기 성적이 부여된 경우 그 다음 학기부터) 제대 후 복학한 학기의 직전학기</td>
+</tr>
+<tr>
+<td>질병</td>
+<td>2개 학기 (수업일수 1/3 이상 결석이 불가피하다고 인정될 경우에 한함)</td>
+</tr>
+<tr>
+<td>창업</td>
+<td>4개 학기</td>
+</tr>
+<tr>
+<td>임신·출산·육아</td>
+<td>자녀 1인에 대하여 4개 학기</td>
+</tr>
+<tr>
+<td>학사유급으로 인해 이수학기를 맞추기 위한 휴학</td>
+<td>유급한 학기의 다음 학기</td>
+</tr>
+<tr>
+<td>기타 총장이 인정하는 사유</td>
+<td>인정 기간</td>
+</tr>
+</tbody>
+</table>
+<p>또한 <strong>연속 휴학 시에도 매번 휴학원을 다시 제출해 총장의 허가를 받아야 하며</strong>(학사운영 규정 제6조 제2항), <strong>첫 학기 재학 중인 신입생·유기정학 이상 징계처분 중인 학생·학사학위취득유예자는 일반휴학이 제한</strong>됩니다(같은 조 제3항).</p>
+<blockquote>
+<p>참고: 위 내용은 <strong>학부생</strong> 기준입니다. 대학원은 별도 학칙이 적용되며(일반대학원 학칙 제14조: 1회 2개 학기, 통산 석사 4개 학기·박사 및 통합 6개 학기), 질문하신 범위와 다르므로 구분하시기 바랍니다.</p>
+</blockquote></div></details><details><summary>Claude Sonnet 5 <span class="t">14.7s</span></summary>
+<div class="ans"><p><strong>학사운영 규정(3-3-1) 제7조(일반휴학 기간)</strong> ① 항에 따르면,</p>
+<blockquote>
+<p>"휴학기간은 1회에 2개 학기를 초과하지 못하며 재적기간 중 통산 6개 학기를 초과하여 휴학할 수 없다."</p>
+</blockquote>
+<p>즉 학부생 일반휴학은
+- <strong>1회 최대 2개 학기</strong>
+- <strong>재적기간 중 통산 최대 6개 학기</strong></p>
+<p>까지 가능합니다.</p>
+<p>참고로 같은 조 ②항에 따라 질병(2개 학기, 결석 1/3 이상 불가피 인정 시), 창업(4개 학기), 임신·출산·육아(자녀 1인당 4개 학기), 학사유급으로 인한 이수학기 조정 휴학, 기타 총장 인정 사유 등은 이 6개 학기 통산 기간에 산입되지 않습니다.</p></div></details><details><summary>Claude Haiku 4.5 <span class="t">16.2s</span></summary>
+<div class="ans"><p>학부생 일반휴학 기준을 찾았습니다.</p>
+<h2>답변</h2>
+<p><strong>울산대학교 학칙 제21조(휴학기간)</strong>에 따르면:</p>
+<blockquote>
+<p>① 휴학기간은 <strong>1회에 2개 학기를 초과하지 못하며, 재적기간 중 통산 6개 학기를 초과할 수 없다.</strong></p>
+</blockquote>
+<p>따라서:
+- <strong>1회 최대</strong>: <strong>2개 학기</strong>까지 가능
+- <strong>재적기간 중 통산</strong>: <strong>6개 학기</strong>까지 가능</p>
+<p>다만 다음 사유의 휴학은 이 기간에 산입하지 않습니다:
+- 병역, 질병(수업일수 1/3 이상 결석 불가피 시 2개 학기), 창업(4개 학기), 임신·출산·육아(자녀 1인당 4개 학기), 학사유급으로 인한 휴학</p></div></details><details><summary>gemma-4-26b-a4b <span class="t">27.3s</span></summary>
+<div class="ans"><p>학부생의 일반휴학 기간은 다음과 같습니다.</p>
+<ul>
+<li><strong>1회 최대:</strong> 2개 학기를 초과할 수 없습니다.</li>
+<li><strong>재적기간 중 통산 최대:</strong> 6개 학기를 초과할 수 없습니다.</li>
+</ul>
+<p><strong>[근거 조문]</strong>
+* <strong>학사운영 규정 제7조(일반휴학 기간) 제1항:</strong> "휴학기간은 1회에 2개 학기를 초과하지 못하며 재적기간 중 통산 6개 학기를 초과하여 휴학할 수 없다."
+* <strong>울산대학교 학칙 제21조(휴학기간) 제1항:</strong> "휴학기간은 1회에 2개 학기를 초과하지 못하며, 재적기간 중 통산 6개 학기를 초과할 수 없다."</p></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">3.5s</span></summary>
+<div class="ans"><p>학부생 일반휴학에 관한 근거 조문은 <strong>「학사운영 규정」 제7조(일반휴학 기간)</strong> 및 <strong>「울산대학교 학칙」 제21조(휴학기간)</strong> 입니다.</p>
+<p><strong>「학사운영 규정」 제7조(일반휴학 기간) 제1항</strong>에 따르면:</p>
+<blockquote>
+<p>① 휴학기간은 <strong>1회에 2개 학기를 초과하지 못하며</strong> 재적기간 중 통산 <strong>6개 학기를 초과하여 휴학할 수 없다.</strong></p>
+</blockquote>
+<p>즉, 학부생 일반휴학은 <strong>1회당 최대 2개 학기</strong>, <strong>재적기간 중 통산 최대 6개 학기</strong>까지 가능합니다.</p>
+<p>다만 같은 조 제2항 및 학칙 제21조 제2항에 따라, <strong>질병(2개 학기), 창업(4개 학기), 임신·출산·육아(자녀 1인당 4개 학기), 학사유급으로 인한 휴학, 병역, 기타 총장이 인정하는 사유</strong> 등의 휴학기간은 위 제1항의 휴학기간(1회 2개 학기, 통산 6개 학기)에 산입하지 않습니다.</p></div></details></div><div class="qcard">
+<h4>Q2. 학부 졸업에 필요한 학점은 몇 학점인가? 예외 트랙이 있으면 함께 알려줘.</h4>
+<p class="meta">유형: single · 정답 조문: 2-1-1 제43조 · 기대 답: 130학점, 건축학통합트랙 160학점·한국어문학통합트랙 등 예외 명시 (학칙 제43조)</p>
+<details><summary>Claude Fable 5 <span class="t">34.0s</span></summary>
+<div class="ans"><p>검색 결과를 정리해 답변드립니다.</p>
+<h2>학부 졸업 필요 학점</h2>
+<p><strong>「울산대학교 학칙」(2-1-1) 제43조(졸업학점 및 성적) 제1항</strong>에 따르면, 기본 졸업 학점은 <strong>130학점</strong>입니다.</p>
+<blockquote>
+<p>"졸업에 필요한 요건으로 130학점(건축학통합트랙 160학점, 한국어문학통합트랙 120학점, 의학전공은 150학점, 간호학 전공 135학점, 미래라이프융합시민대학 120학점) 이상을 취득하고 누계평점 평균 성적이 2.00 이상이어야 하며, 소정의 교양과목과 기초과목 및 전공과목을 이수하여야 한다."</p>
+</blockquote>
+<h2>예외 트랙·전공 (학칙 제43조 제1항 명시)</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>졸업학점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 (기본)</td>
+<td>130학점</td>
+</tr>
+<tr>
+<td>건축학통합트랙 (5년제)</td>
+<td>160학점</td>
+</tr>
+<tr>
+<td>한국어문학통합트랙</td>
+<td>120학점</td>
+</tr>
+<tr>
+<td>의학전공</td>
+<td>150학점</td>
+</tr>
+<tr>
+<td>간호학전공</td>
+<td>135학점</td>
+</tr>
+<tr>
+<td>미래라이프융합시민대학</td>
+<td>120학점</td>
+</tr>
+</tbody>
+</table>
+<h2>그 밖에 규정에서 확인되는 예외</h2>
+<ul>
+<li><strong>공과대학(학과제) 137학점</strong>: 「학사운영 규정」(3-3-1) [별표 3] 이수구분별 최소이수학점에서 공과대학 각 전공(기계자동차공학, 전기전자공학 등)과 건축공학은 졸업학점 137로 명시되어 있습니다. 「학∙석사연계과정 운영 규정」(3-3-27) 제8조 제1항에도 "공과대학 입학생으로서 학과제 학생은 137학점"으로 확인됩니다.</li>
+<li><strong>계약학과 120학점</strong>: 「계약학과 운영 규정」(3-3-37) 제17조 제1항 — "졸업학점 120학점 이상을 취득하고 누계평점 평균 성적이 2.00 이상이어야 한다."</li>
+</ul>
+<h2>참고: 조기졸업</h2>
+<p>학점 예외는 아니지만, <strong>학칙 제43조 제3항</strong>에 따라 제1항의 요건을 갖추고 <strong>누계평점평균 4.20 이상</strong>인 자는 2개 학기 이내로 수업연한을 단축해 조기졸업할 수 있습니다(해당 학기 개시일부터 4주 이내 신청, 총장 승인 — 「학사운영 규정」 제55조에도 동일 취지 규정).</p>
+<p>공통 성적 요건은 누계평점평균 2.00 이상이며, 교양·기초·전공과목의 이수구분별 최소이수학점(학사운영 규정 별표 3)도 함께 충족해야 합니다. 별표 3의 세부 수치는 입학년도(적용 학번)에 따라 다르므로, 특정 학번의 정확한 기준이 필요하면 학번을 알려주시기 바랍니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">44.1s</span></summary>
+<div class="ans"><h2>기본 졸업학점: 130학점</h2>
+<p><strong>「울산대학교 학칙」(2-1-1) 제43조(졸업학점 및 성적) 제1항</strong></p>
+<blockquote>
+<p>"졸업에 필요한 요건으로 130학점(건축학통합트랙 160학점, 한국어문학통합트랙 120학점, 의학전공은 150학점, 간호학 전공 135학점, 미래라이프융합시민대학 120학점) 이상을 취득하고 누계평점 평균 성적이 2.00 이상이어야 하며, 소정의 교양과목과 기초과목 및 전공과목을 이수하여야 한다." (개정 2026. 3. 1.)</p>
+</blockquote>
+<p>즉 <strong>130학점 이상 + 누계평점평균 2.00 이상</strong>이 원칙입니다.</p>
+<h2>예외 (학칙 제43조 제1항 괄호 및 「학사운영 규정」(3-3-1) 별표 3)</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>졸업학점</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반(트랙제 기본)</td>
+<td>130</td>
+<td>학칙 제43조①, 별표 3</td>
+</tr>
+<tr>
+<td><strong>건축학통합트랙</strong></td>
+<td><strong>160</strong> (5년제)</td>
+<td>학칙 제43조①, 별표 3</td>
+</tr>
+<tr>
+<td><strong>한국어문학통합트랙</strong></td>
+<td><strong>120</strong></td>
+<td>학칙 제43조①, 별표 3</td>
+</tr>
+<tr>
+<td>의학전공</td>
+<td>150</td>
+<td>학칙 제43조①</td>
+</tr>
+<tr>
+<td>간호학전공</td>
+<td>135</td>
+<td>학칙 제43조①, 별표 3(학과제)</td>
+</tr>
+<tr>
+<td>미래라이프융합시민대학(스포츠헬스케어학·인공지능융합학·사회복지상담학)</td>
+<td>120</td>
+<td>학칙 제43조①, 별표 3(학과제)</td>
+</tr>
+</tbody>
+</table>
+<p>「학사운영 규정」 별표 3(2026학년도 이후 신입학자용)도 동일하게 "졸업학점: 130(건축학통합트랙 160, 한국어문학통합트랙 120)"으로 규정하고 있습니다.</p>
+<h2>트랙별 전공 최소이수학점 (별표 3)</h2>
+<table>
+<thead>
+<tr>
+<th>통합트랙</th>
+<th>기본트랙</th>
+<th>심화트랙</th>
+<th>융복합트랙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>66 (건축학통합트랙 102)</td>
+<td>33</td>
+<td>33</td>
+<td>33</td>
+</tr>
+</tbody>
+</table>
+<p>※ 마이크로특화트랙: 12학점</p>
+<p><strong>「학사운영 규정」 제54조(학위수여 및 졸업) 제3항</strong> — 트랙제 학생은 다음 중 하나를 선택해 전공교과를 이수해야 합니다.
+1. 기본트랙 2개 또는 기본트랙 1개 + 융복합트랙 1개
+2. 기본트랙 1개 + 심화트랙 1개
+3. 통합트랙 1개
+4. 기본트랙 1개 + 마이크로특화트랙 3개 이상</p>
+<h2>그 밖의 특례 트랙·과정</h2>
+<ul>
+<li><strong>학·석사연계과정</strong>: 「학·석사연계과정 운영 규정」(3-3-27) 제8조① — "최소 졸업이수 학점은 130학점(공과대학 입학생으로서 학과제 학생은 137학점, 건축학통합트랙은 160학점)", 제2항 — 총 평점평균 <strong>3.5/4.5 이상</strong>. 제3항에 따라 졸업작품·졸업과제 등은 학부(과)장 승인으로 면제 가능.</li>
+<li><strong>계약학과</strong>: 「계약학과 운영 규정」(3-3-37) 제17조① — "졸업학점 120학점 이상을 취득하고 누계평점 평균 성적이 2.00 이상"</li>
+<li><strong>조기졸업</strong>: 학칙 제43조③ 및 「학사운영 규정」 제55조 — 졸업요건을 갖추고 <strong>누계평점평균 4.20 이상</strong>이면 수업연한을 2개 학기 이내로 단축 가능(학점 자체가 줄어드는 것은 아님). 해당 학기 개시일로부터 4주 이내 신청.</li>
+</ul>
+<h2>참고: 학점 외 졸업요건 (제54조·제99조)</h2>
+<ul>
+<li>사회봉사인증(편입학생·외국인학생·장애학생 제외)</li>
+<li>외국인학생: TOPIK 4급 이상</li>
+<li>의예과·의학과: 교양 20학점 이상 + TOEIC 800 / TOEFL iBT 90 / TEPS 680 중 하나 (제99조⑥)</li>
+<li>학부별 졸업작품·졸업과제·연주·졸업평가 등 (제54조⑤, 제99조⑤)</li>
+</ul>
+<p>입학연도·편입 여부에 따라 별표 3의 적용 표가 달라지므로(2025·2026학년도 신입학자용, 2026·2027학년도 편입생용 등 여러 표가 존재), 본인 입학연도 기준 표를 확인하셔야 정확합니다.</p></div></details><details><summary>Claude Sonnet 5 <span class="t">31.4s</span></summary>
+<div class="ans"><p>충분한 근거를 확보했습니다. 정리해서 답변 드립니다.</p>
+<h2>학부 졸업 이수학점</h2>
+<p><strong>「학사운영 규정」(3-3-1) 제99조(학위수여 및 졸업)</strong> ②항에 따라 학과제 학생은 별표 3의 이수구분별 최소이수학점을 충족해야 합니다. <strong>[별표 3] 이수구분별 최소이수학점</strong>에 따르면 대부분 학과(전공)의 <strong>졸업학점은 130학점</strong>입니다.</p>
+<p>또한 <strong>제54조(학위수여 및 졸업)</strong> ①항, <strong>제99조</strong> ①항 공통으로, 교양·전공 교과 이수 외에 <strong>누계평점 평균성적 2.00 이상</strong>이 요구됩니다.</p>
+<h2>예외 트랙·전공</h2>
+<p>별표 3에 명시된 예외는 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>졸업학점</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 학과(대부분)</td>
+<td>130</td>
+<td>—</td>
+</tr>
+<tr>
+<td>공과대학 다수 전공</td>
+<td>137</td>
+<td>전공계 학점이 더 많음(76 등)</td>
+</tr>
+<tr>
+<td>건축학전공(건축학통합트랙)</td>
+<td><strong>160</strong></td>
+<td>5년제</td>
+</tr>
+<tr>
+<td>한국어문학(한국어문학통합트랙)</td>
+<td><strong>120</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>간호학전공</td>
+<td><strong>135~140</strong></td>
+<td>학년도별 편차 존재(예: 140, 135 등 판본 상이)</td>
+</tr>
+</tbody>
+</table>
+<p>트랙제(2025·2026학년도 신입학자 기준)의 경우 별표 3에서 <strong>"졸업학점: 130(건축학통합트랙 160, 한국어문학통합트랙 120)"</strong>으로 명시하고 있습니다.</p>
+<p>그 외 예외 요건으로,
+- <strong>제99조</strong> ⑥항: 의예과·의학과는 이수구분별 최소이수학점제 대신 <strong>과목필수제</strong>를 적용하며, 교양과정(교양필수 포함) 20학점 이상 + 필수과목 이수, 별도로 TOEIC 800/TOEFL 90/TEPS 680 이상 등 어학요건 충족 필요.
+- <strong>제55조(조기졸업)</strong>: 누계평점 평균 4.20 이상인 학생은 「울산대학교 학칙」 제43조제3항에 따라 수업연한을 단축하여 조기졸업 가능(졸업학점 자체는 동일하게 충족해야 함).
+- <strong>제54조</strong> ③항: 트랙제 학생은 트랙 조합(기본트랙 2개, 기본+심화, 통합트랙 1개 등)에 따라 전공 최소이수학점(별표 3·4)이 달라짐 — 통합트랙 66학점, 기본/심화/융복합트랙 각 33학점(건축학통합트랙은 102학점).</p>
+<p>참고로 계약학과의 경우 <strong>「계약학과 운영 규정」(3-3-37) 제17조</strong>에서 별도로 "졸업학점 120학점 이상"을 규정하고 있어, 계약학과는 130학점이 아닌 120학점 이상이 적용됩니다.</p></div></details><details><summary>Claude Haiku 4.5 <span class="t">18.7s</span></summary>
+<div class="ans"><h2>울산대학교 학부 졸업 필수 학점</h2>
+<p><strong>《울산대학교 학칙》제43조(졸업학점 및 성적)</strong>에 따르면:</p>
+<h3>기본 졸업학점</h3>
+<ul>
+<li><strong>130학점 이상</strong> (누계평점 평균 성적 2.00 이상)</li>
+</ul>
+<h3>예외 트랙별 졸업학점</h3>
+<p>다음 학과/트랙은 다음과 같은 학점이 필요합니다:</p>
+<table>
+<thead>
+<tr>
+<th>학과/트랙</th>
+<th>졸업학점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>건축학통합트랙</td>
+<td>160학점</td>
+</tr>
+<tr>
+<td>한국어문학통합트랙</td>
+<td>120학점</td>
+</tr>
+<tr>
+<td>의학 전공</td>
+<td>150학점</td>
+</tr>
+<tr>
+<td>간호학 전공</td>
+<td>135학점</td>
+</tr>
+<tr>
+<td>미래라이프융합시민대학</td>
+<td>120학점</td>
+</tr>
+</tbody>
+</table>
+<h3>조기졸업</h3>
+<p>누계평점 평균 성적이 <strong>4.20 이상</strong>인 경우, 위의 졸업요건을 충족하면 <strong>2개 학기 이내로 수업연한을 단축하여 조기졸업</strong>할 수 있습니다.</p></div></details><details><summary>gemma-4-26b-a4b <span class="t">46.7s</span></summary>
+<div class="ans"><p>울산대학교 학부 졸업을 위해 필요한 학점과 예외 트랙(또는 학부/전공별 차이)은 다음과 같습니다.</p>
+<h3>1. 일반적인 졸업 요건</h3>
+<ul>
+<li><strong>성적 기준:</strong> 누계평점 평균성적이 <strong>2.00 이상</strong>이어야 합니다. (<strong>학사운영 규정 제99조 제1항</strong>)</li>
+<li><strong>이수 요건:</strong> 교양 및 전공교과를 이수하고, 학과/트랙에서 정한 특별졸업요건을 만족해야 합니다. (<strong>학사운영 규정 제99조 제1항</strong>)</li>
+</ul>
+<h3>2. 트랙제 학생 (2026학년도 이후 신입생 기준)</h3>
+<p>트랙제 학생의 경우 기본적으로 <strong>130학점</strong>을 이수해야 하나, 트랙에 따라 차이가 있습니다. (<strong>학사운영 규정 별표 3</strong>)</p>
+<ul>
+<li><strong>졸업 학점 예외:</strong><ul>
+<li><strong>건축학통합트랙:</strong> 160학점</li>
+<li><strong>한국어문학통합트랙:</strong> 120학점</li>
+</ul>
+</li>
+<li><strong>전공 이수 트랙 선택 (택 1):</strong> (<strong>학사운영 규정 제54조 제3항</strong>)<ol>
+<li>기본트랙 2개 또는 (기본트랙 1개 + 융복합트랙 1개)</li>
+<li>기본트랙 1개 + 심화트랙 1개</li>
+<li>통합트랙 1개</li>
+<li>기본트랙 1개 + 마이크로특화트랙 3개 이상</li>
+</ol>
+</li>
+</ul>
+<h3>3. 학과제 학생 (학과별 상이)</h3>
+<p>학과제 학생은 소속 학과에 따라 졸업 이수 학점이 다릅니다. (<strong>학사운영 규정 별표 3</strong>)
+*   예시: 간호학(135학점), 스포츠헬스케어학(120학점), 기계자동차공학(137학점) 등 학과별로 규정된 최소 이수학점을 충족해야 합니다.</p>
+<h3>4. 기타 특수 사례</h3>
+<ul>
+<li><strong>의예과 및 의학과:</strong> 교양과정 20학점 이상과 전 과정의 필수과목을 이수해야 하며, 별도로 영어 성적(TOEIC 800점 이상, TOEFL 90점 이상, TEPS 680점 이상 중 하나)을 충족해야 합니다. (<strong>학사운영 규정 제99조 제6항</strong>)</li>
+<li><strong>계약학과:</strong> 졸업학점 120학점 이상을 취득해야 합니다. (<strong>계약학과 운영 규정 제17조 제1항</strong>)</li>
+<li><strong>장애학생:</strong> 기반교양(교양필수) 글로벌영역 과목의 이수 의무는 없으나, 별표 3의 교양계(교필+교선) 학점은 충족해야 합니다. (<strong>학사운영 규정 제99조 제3항</strong>)</li>
+</ul></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">8.9s</span></summary>
+<div class="ans"><p>학부 졸업에 필요한 학점은 <strong>「울산대학교 학칙」 제43조(졸업학점 및 성적)</strong> 제1항에 따라 <strong>130학점 이상</strong>입니다. 다만, 다음과 같은 예외 트랙이 있습니다.</p>
+<hr />
+<h2>기본 졸업학점</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>졸업학점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 학부(트랙제·학과제)</td>
+<td><strong>130학점 이상</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>예외 트랙별 졸업학점</h2>
+<table>
+<thead>
+<tr>
+<th>예외 트랙</th>
+<th>졸업학점</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>건축학통합트랙</td>
+<td><strong>160학점</strong></td>
+<td>학칙 제43조 제1항</td>
+</tr>
+<tr>
+<td>한국어문학통합트랙</td>
+<td><strong>120학점</strong></td>
+<td>학칙 제43조 제1항</td>
+</tr>
+<tr>
+<td>의학전공</td>
+<td><strong>150학점</strong></td>
+<td>학칙 제43조 제1항</td>
+</tr>
+<tr>
+<td>간호학 전공</td>
+<td><strong>135학점</strong></td>
+<td>학칙 제43조 제1항</td>
+</tr>
+<tr>
+<td>미래라이프융합시민대학</td>
+<td><strong>120학점</strong></td>
+<td>학칙 제43조 제1항</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>조기졸업 (수업연한 단축)</h2>
+<p><strong>「울산대학교 학칙」 제43조 제3항</strong> 및 <strong>「학사운영 규정」 제55조(조기졸업)</strong> 에 따라, 위 졸업학점 요건을 충족하고 <strong>누계평점 평균 성적이 4.20 이상</strong>인 학생은 수업연한을 <strong>2개 학기 이내</strong>로 단축하여 조기졸업할 수 있습니다. 조기졸업을 희망하는 자는 해당 학기 개시일로부터 <strong>4주 이내</strong>에 조기졸업 신청서를 제출하여 <strong>총장의 승인</strong>을 받아야 합니다.</p>
+<hr />
+<h2>참고: 트랙제 전공 최소이수학점</h2>
+<p><strong>「학사운영 규정」 [별표 3]</strong> (2026학년도 이후 신입학자용)에 따르면 트랙제 학생의 전공 최소이수학점은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>트랙 구분</th>
+<th>최소이수학점</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>통합트랙</td>
+<td>66학점</td>
+<td>건축학통합트랙은 102학점</td>
+</tr>
+<tr>
+<td>기본트랙</td>
+<td>33학점</td>
+<td></td>
+</tr>
+<tr>
+<td>심화트랙</td>
+<td>33학점</td>
+<td></td>
+</tr>
+<tr>
+<td>융복합트랙</td>
+<td>33학점</td>
+<td></td>
+</tr>
+<tr>
+<td>마이크로특화트랙</td>
+<td>12학점</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>요약</strong>: 울산대학교 학부 졸업학점은 원칙적으로 <strong>130학점</strong>이며, 건축학통합트랙(160), 한국어문학통합트랙(120), 의학전공(150), 간호학 전공(135), 미래라이프융합시민대학(120)은 예외입니다. 또한 누계평점 4.20 이상이면 조기졸업(수업연한 2개 학기 이내 단축)도 가능합니다.</p></div></details></div><div class="qcard">
+<h4>Q3. 교원 연구년의 기간은 어떻게 되고, 연구년 개시일은 어떻게 정하나?</h4>
+<p class="meta">유형: single · 정답 조문: 3-2-37 제3조 · 기대 답: 1년 또는 6개월, 개시일 관련 내용 (교원 연구년에 관한 규정 제3조)</p>
+<details><summary>Claude Fable 5 <span class="t">24.7s</span></summary>
+<div class="ans"><h1>교원 연구년의 기간 및 개시일</h1>
+<p>「교원 연구년에 관한 규정」(규정번호 3-2-37) <strong>제3조(연구년 기간)</strong> 에서 두 가지 모두 정하고 있습니다.</p>
+<blockquote>
+<p>① 연구년 기간은 <strong>1년 또는 6개월</strong>로 한다.
+② 연구년교원으로 선발된 교원의 연구년 개시일은 <strong>본인의 희망에 따라 매년 2월 1일 또는 8월 1일</strong>로 한다.
+③ 연구년 시행을 위한 준비기간 및 연구년 종료에 따른 정리기간을 각각 15일씩 부여한다.</p>
+</blockquote>
+<p>정리하면:</p>
+<ul>
+<li><strong>기간</strong>: 1년 또는 6개월 중 하나입니다. 여기에 더해 연구년 시행 준비기간과 종료 후 정리기간이 각각 15일씩 별도로 부여됩니다(제3조 제3항).</li>
+<li><strong>개시일</strong>: 연구년교원으로 선발된 교원이 본인 희망에 따라 매년 <strong>2월 1일 또는 8월 1일</strong> 중에서 정합니다(제3조 제2항).</li>
+</ul>
+<p>참고로 같은 규정 제2조(용어의 정의)에 따르면 연구년은 국내연구년과 해외연구년으로 구분되며, 제10조(신분보장 및 연구년 지원 등)에 따라 연구년 기간 중 교원 신분이 보유되고 보수 전액이 지급되며, 연구년 기간은 승진·승급 재직년수에 포함됩니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">25.3s</span></summary>
+<div class="ans"><h2>교원 연구년 기간 및 개시일</h2>
+<p>근거: <strong>「교원 연구년에 관한 규정」(규정번호 3-2-37, 시행 2025. 3. 1.) 제3조(연구년 기간)</strong></p>
+<p>조문 원문은 다음과 같습니다.</p>
+<blockquote>
+<p>① 연구년 기간은 1년 또는 6개월로 한다.
+② 연구년교원으로 선발된 교원의 연구년 개시일은 본인의 희망에 따라 매년 2월 1일 또는 8월 1일로 한다.
+③ 연구년 시행을 위한 준비기간 및 연구년 종료에 따른 정리기간을 각각 15일씩 부여한다.</p>
+</blockquote>
+<h3>정리</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기간</td>
+<td>1년 또는 6개월</td>
+<td>제3조 제1항</td>
+</tr>
+<tr>
+<td>개시일</td>
+<td>본인의 희망에 따라 매년 <strong>2월 1일</strong> 또는 <strong>8월 1일</strong></td>
+<td>제3조 제2항</td>
+</tr>
+<tr>
+<td>준비·정리기간</td>
+<td>시행 준비기간, 종료 후 정리기간 각각 <strong>15일</strong></td>
+<td>제3조 제3항</td>
+</tr>
+</tbody>
+</table>
+<h3>참고 (관련 조문)</h3>
+<ul>
+<li><strong>제2조(용어의 정의)</strong>: 연구년은 "본교에 일정기간 근속한 교원이 강의를 담당하지 아니하고 학술연구 활동에 전념하는 기간"이며, <strong>국내연구년과 해외연구년</strong>으로 구분됩니다.</li>
+<li><strong>제5조(연구년 제한) 제4호</strong>: 연구년교원으로 선발되었으나 선발된 기간 내 시행을 포기한 경우, "당초의 연구년 개시년도 다음 해로부터 2년이 경과되지 않은 교원"은 신청·수행이 제한됩니다. 즉 개시일을 임의로 미루는 것이 아니라 포기 시 제한이 따릅니다.</li>
+</ul>
+<p>한편 개시일을 사후에 변경·연기할 수 있는지에 대한 별도 절차 조문은 이번 검색에서는 확인되지 않았습니다. 해당 부분이 필요하시면 규정 전문(3-2-37)을 추가로 확인해 드리겠습니다.</p></div></details><details><summary>Claude Sonnet 5 <span class="t">12.6s</span></summary>
+<div class="ans"><p>「교원 연구년에 관한 규정」(규정번호 3-2-37) 제3조(연구년 기간)에 따르면:</p>
+<ul>
+<li><strong>① 연구년 기간</strong>: 1년 또는 6개월</li>
+<li><strong>② 연구년 개시일</strong>: 연구년교원으로 선발된 교원의 희망에 따라 매년 <strong>2월 1일 또는 8월 1일</strong> 중 선택</li>
+<li><strong>③ 준비·정리기간</strong>: 연구년 시행을 위한 준비기간과 연구년 종료에 따른 정리기간을 각각 <strong>15일씩</strong> 부여</li>
+</ul></div></details><details><summary>Claude Haiku 4.5 <span class="t">31.4s</span></summary>
+<div class="ans"><p>울산대학교 규정에서 교원 연구년 관련 규정을 찾았습니다.</p>
+<h2>답변</h2>
+<p><strong>규정명</strong>: 울산대학교 교원 연구년에 관한 규정(3-2-37)</p>
+<p><strong>제3조(연구년 기간)</strong>에서 다음과 같이 규정하고 있습니다:</p>
+<p><strong>1. 연구년의 기간</strong>
+- ① 연구년 기간은 <strong>1년 또는 6개월</strong>로 한다.</p>
+<p><strong>2. 연구년 개시일</strong>
+- ② 연구년교원으로 선발된 교원의 연구년 개시일은 <strong>본인의 희망에 따라 매년 2월 1일 또는 8월 1일</strong>로 한다.</p>
+<p><strong>3. 준비기간 및 정리기간</strong>
+- ③ 연구년 시행을 위한 준비기간 및 연구년 종료에 따른 정리기간을 각각 <strong>15일씩 부여</strong>한다.</p>
+<p>따라서 교원은 1년 또는 6개월 중 택일하여 연구년을 신청할 수 있으며, 개시일은 본인의 희망에 따라 매년 2월 1일 또는 8월 1일 중에서 선택할 수 있습니다.</p></div></details><details><summary>gemma-4-26b-a4b <span class="t">10.9s</span></summary>
+<div class="ans"><p>「교원 연구년에 관한 규정」 제3조(연구년 기간)에 따른 교원 연구년의 기간 및 개시일은 다음과 같습니다.</p>
+<ul>
+<li><strong>연구년 기간</strong>: 1년 또는 6개월로 합니다. (제3조 제1항)</li>
+<li><strong>연구년 개시일</strong>: 연구년교원으로 선발된 교원의 본인 희망에 따라 매년 2월 1일 또는 8월 1일로 합니다. (제3조 제2항)</li>
+</ul>
+<p>또한, 연구년 시행을 위한 준비기간 및 연구년 종료에 따른 정리기간을 각각 15일씩 부여합니다. (제3조 제3항)</p></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">3.0s</span></summary>
+<div class="ans"><p>「교원 연구년에 관한 규정」(제3편 행정, 3-2-37)에 따르면 다음과 같습니다.</p>
+<p><strong>연구년 기간</strong><br />
+제3조(연구년 기간) 제1항에 따라 연구년 기간은 <strong>1년 또는 6개월</strong>로 합니다.</p>
+<p><strong>연구년 개시일</strong><br />
+같은 조 제2항에 따라 연구년교원으로 선발된 교원의 연구년 개시일은 <strong>본인의 희망에 따라 매년 2월 1일 또는 8월 1일</strong>로 합니다.</p>
+<p>또한 같은 조 제3항에 따라 연구년 시행을 위한 준비기간과 연구년 종료에 따른 정리기간을 각각 <strong>15일씩</strong> 부여합니다.</p>
+<blockquote>
+<p>근거: 「교원 연구년에 관한 규정」 제3조(연구년 기간) 제1항~제3항 (2025. 3. 1. 시행)</p>
+</blockquote></div></details></div><div class="qcard">
+<h4>Q4. 교원인사위원회 위원은 몇 명이고 누가 임명하는가?</h4>
+<p class="meta">유형: single · 정답 조문: 4-0-1 제2조 · 기대 답: 총장이 임명하는 10인의 정년트랙 전임교원 (교원인사위원회 규정 제2조)</p>
+<details><summary>Claude Fable 5 <span class="t">13.7s</span></summary>
+<div class="ans"><p><strong>교원인사위원회 위원은 10인이며, 총장이 임명합니다.</strong></p>
+<p>근거 조문은 「교원인사위원회 규정」(규정번호 4-0-1) 제2조(조직)입니다:</p>
+<blockquote>
+<p>① 교원인사위원회(이하 '본 위원회'라고 한다.)의 위원은 <strong>총장이 임명하는 10인의 정년트랙 전임교원</strong>으로 조직한다. &lt;개정 2015. 6. 1, 2020. 1. 1, 2020. 9. 1.&gt;
+② 본 위원회의 임기는 1년으로 하되 중임할 수 있다.</p>
+</blockquote>
+<p>즉, 위원 자격은 정년트랙 전임교원이고, 임기는 1년(중임 가능)입니다. 참고로 상위 규정인 「학교법인 울산공업학원 정관」 제53조(인사위원회 조직)에서도 "인사위원회는 학교별로 학교의 장이 임명하는 10인의 교원으로 조직한다"고 정하고 있어 같은 내용입니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">29.8s</span></summary>
+<div class="ans"><h2>답변</h2>
+<p><strong>교원인사위원회 위원은 10인이며, 총장이 임명합니다.</strong></p>
+<h3>근거 조문</h3>
+<p><strong>「교원인사위원회 규정」(4-0-1) 제2조(조직)</strong></p>
+<blockquote>
+<p>① 교원인사위원회(이하 '본 위원회'라고 한다.)의 위원은 <strong>총장이 임명하는 10인의 정년트랙 전임교원</strong>으로 조직한다. <code>&lt;개정 2015. 6. 1, 2020. 1. 1, 2020. 9. 1.&gt;</code>
+② 본 위원회의 <strong>임기는 1년</strong>으로 하되 중임할 수 있다.</p>
+</blockquote>
+<p>즉, 위원의 자격은 <strong>정년트랙 전임교원</strong>으로 한정됩니다.</p>
+<h3>관련 조문</h3>
+<p><strong>「교원인사위원회 규정」(4-0-1) 제3조(위원장 및 직무)</strong></p>
+<blockquote>
+<p>① 본 위원회의 <strong>위원장은 교무처장</strong>으로 하며 위원장이 사고가 있을 때에는 위원장이 미리 지정한 위원이 그 직무를 대행한다.</p>
+</blockquote>
+<p><strong>「교원인사위원회 규정」(4-0-1) 제7조(간사와 서기)</strong></p>
+<blockquote>
+<p>② <strong>간사는 교무팀장</strong>이 되고 <strong>서기는 사무직원 중에서 총장이 임명</strong>한다. <code>&lt;개정 2010. 6. 1.&gt;</code></p>
+</blockquote>
+<p><strong>「학교법인 울산공업학원 정관」(1-0-1) 제53조(인사위원회 조직)</strong> — 상위 근거</p>
+<blockquote>
+<p>① 인사위원회는 학교별로 <strong>학교의 장이 임명하는 10인의 교원</strong>으로 조직한다. <code>&lt;개정 2015. 5. 1., 2016. 5. 1.&gt;</code>
+② 인사위원회 위원의 임기는 1년으로 하되 중임할 수 있다.</p>
+</blockquote>
+<h3>참고</h3>
+<ul>
+<li>의과대학 소속 교원 인사는 본 위원회 심의에 앞서 <strong>의과대학 교원인사위원회</strong>에서 사전 심의할 수 있으며, 그 조직·운영에 관한 사항은 따로 정합니다(제2조 제3항). 해당 별도 규정의 위원 수·임명권자는 이번 검색으로 확인하지 않았습니다.</li>
+<li>위원장이 교무처장(당연직)인 점과 "총장이 임명하는 10인" 사이의 관계(위원장을 10인에 포함하는지 여부)는 조문에 명시되어 있지 않아 단정할 수 없습니다.</li>
+</ul></div></details><details><summary>Claude Sonnet 5 <span class="t">10.2s</span></summary>
+<div class="ans"><p><strong>교원인사위원회 규정(4-0-1) 제2조(조직)</strong>에 따르면:</p>
+<blockquote>
+<p>① 교원인사위원회의 위원은 <strong>총장이 임명하는 10인</strong>의 정년트랙 전임교원으로 조직한다.
+② 위원회의 임기는 1년으로 하되 중임할 수 있다.</p>
+</blockquote>
+<p>즉, <strong>위원은 10명</strong>이며 <strong>총장이 임명</strong>합니다. (다만 의과대학 소속 교원 인사에 대해서는 별도로 의과대학 교원인사위원회를 둘 수 있다고 규정하고 있습니다.)</p></div></details><details><summary>Claude Haiku 4.5 <span class="t">14.9s</span></summary>
+<div class="ans"><p><strong>교원인사위원회 규정</strong> 제2조(조직)에 따르면:</p>
+<p><strong>위원 수:</strong> 10인</p>
+<p><strong>임명자:</strong> 총장</p>
+<blockquote>
+<p>"교원인사위원회의 위원은 총장이 임명하는 10인의 정년트랙 전임교원으로 조직한다." (교원인사위원회 규정 제2조 제1항)</p>
+</blockquote>
+<p>또한 같은 규정 제2항에서는 "본 위원회의 임기는 1년으로 하되 중임할 수 있다"고 규정하고 있습니다.</p></div></details><details><summary>gemma-4-26b-a4b <span class="t">18.3s</span></summary>
+<div class="ans"><p>교원인사위원회 위원의 수와 임명권자는 다음과 같습니다.</p>
+<p><strong>교원인사위원회 규정 제2조(조직)</strong>에 따르면, 교원인사위원회의 위원은 <strong>총장이 임명하는 10인의 정년트랙 전임교원</strong>으로 조직합니다.</p></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">2.6s</span></summary>
+<div class="ans"><p><strong>교원인사위원회 규정(4-0-1)</strong> 제2조(조직)에 따르면 다음과 같습니다.</p>
+<ul>
+<li><strong>위원 수</strong>: 10명</li>
+<li><strong>임명권자 및 자격</strong>: 총장이 임명하는 <strong>10인의 정년트랙 전임교원</strong>으로 조직합니다.</li>
+</ul>
+<blockquote>
+<p>[4-0-1 교원인사위원회 규정 제2조(조직)] ① 교원인사위원회(이하 ‘본 위원회'라고 한다.)의 위원은 총장이 임명하는 10인의 정년트랙 전임교원으로 조직한다.</p>
+</blockquote></div></details></div><div class="qcard">
+<h4>Q5. 학부생과 일반대학원생의 휴학 절차(신청·허가)는 각각 어느 규정 어느 조에 따르며 어떻게 다른가?</h4>
+<p class="meta">유형: multi · 정답 조문: 2-1-1 제20조, 3-3-1 제6조, 2-1-2 제14조 · 기대 답: 학부: 학칙 제20조·학사운영 규정 제6조(90일 이내 신청 등), 대학원: 일반대학원 학칙 제14조(휴학원 제출, 총장 허가)</p>
+<details><summary>Claude Fable 5 <span class="t">43.4s</span></summary>
+<div class="ans"><p>검색 결과를 바탕으로 정리해 드립니다.</p>
+<h2>결론</h2>
+<ul>
+<li><strong>학부생</strong>: 「울산대학교 학칙」(2-1-1) <strong>제20조(휴학)</strong>·제21조(휴학기간)와, 절차를 구체화한 「학사운영 규정」(3-3-1) <strong>제6조(일반휴학 절차)</strong>에 따릅니다.</li>
+<li><strong>일반대학원생</strong>: 「일반대학원 학칙」(2-1-2) <strong>제14조(휴학)</strong>에 따릅니다.</li>
+</ul>
+<h2>학부생 — 학칙 제20조 및 학사운영 규정 제6조</h2>
+<p>「울산대학교 학칙」 제20조는 "질병, 창업, 병역, 임신ㆍ출산ㆍ육아 …, 가사사정, 학사유급, 기타 부득이한 사유로 해당학기 수업일수의 4분의 1이상 결석을 요할 때는 <strong>총장의 허가</strong>를 받아 휴학할 수 있다"고 정합니다.</p>
+<p>구체적 절차는 「학사운영 규정」 제6조에 있습니다.
+- 신청: "매 학기 등록 기간 또는 등록한 경우는 학기 개시 후 90일이 경과하기 전에" 증빙서류와 함께 <strong>일반휴학원을 교무처에 제출</strong>하여 총장의 허가를 받아야 하며, 질병·임신ㆍ출산ㆍ육아·기타 부득이한 사유는 학기 종강일 이전까지 신청 가능(제1항).
+- 계속 휴학 시 다시 휴학원을 제출해 허가를 받아야 함(제2항).
+- 휴학 제한: 유기정학 이상 징계처분 중인 학생, 첫 학기 신입생(질병 등 부득이한 사유 제외), 학사학위취득유예자는 일반휴학 불가(제3항).
+- 사유별 증빙: 질병은 4주 이상 진단서, 창업은 창업새싹이음센터장 추천서, 임신ㆍ출산ㆍ육아는 확인서·가족관계증명서 등(제4항).</p>
+<h2>일반대학원생 — 일반대학원 학칙 제14조</h2>
+<ul>
+<li>신청·허가: "질병, 병역, 기타 부득이한 사유로 인하여 휴학하고자 할 때에는 <strong>휴학원을 제출하여 총장의 허가</strong>를 얻어야 한다"(제1항).</li>
+<li>기간: 1회 2개 학기 초과 불가, 통산 석사 4개 학기·박사 및 통합과정 6개 학기 이내. 군복무·임신ㆍ출산ㆍ육아 기간(통산 2년 이내)은 불산입하며, 입영통지서 사본·임신ㆍ출산확인서·가족관계증명서 등을 제출해 신청. 육아휴학 자녀는 만 8세 이하(제2항).</li>
+<li>등록기간 중 휴학 허가를 받으면 그 학기 등록금을 면제할 수 있음(제3항).</li>
+</ul>
+<h2>주요 차이</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>학부생</th>
+<th>일반대학원생</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>근거 규정</td>
+<td>학칙 제20조·제21조, 학사운영 규정 제6조</td>
+<td>일반대학원 학칙 제14조</td>
+</tr>
+<tr>
+<td>허가권자</td>
+<td>총장</td>
+<td>총장 (동일)</td>
+</tr>
+<tr>
+<td>제출처·기한</td>
+<td>교무처, 등록기간 또는 학기 개시 후 90일 이내(예외 사유는 종강일까지)로 명시</td>
+<td>조문상 제출처·기한 명시 없음</td>
+</tr>
+<tr>
+<td>절차 세부</td>
+<td>사유별 증빙서류, 휴학 불가 대상(징계 중, 첫 학기 신입생, 학위취득유예자) 등을 상세 규정</td>
+<td>병역·임신ㆍ출산 관련 증빙 제출 정도만 규정, 등록금 면제 조항 있음</td>
+</tr>
+</tbody>
+</table>
+<p>즉 허가권자는 둘 다 총장으로 같지만, 학부는 학칙(사유·기간)과 별도의 학사운영 규정(신청 기한·제출처·증빙·제한 대상)으로 절차가 세분화되어 있는 반면, 일반대학원은 일반대학원 학칙 제14조 한 조문에 신청·허가·기간·등록금 면제가 함께 규정되어 있습니다. 참고로 특수대학원(특수대학원 학칙 제22조)이나 교육대학원(교육대학원 학사운영 규정 제7조) 등은 <strong>대학원장(원장)의 허가</strong>를 받도록 되어 있어 일반대학원(총장 허가)과 다릅니다. 일반대학원 소속의 별도 휴학 절차 시행세칙은 검색으로 확인되지 않았으며, 그 밖의 세부 운영(제출 서식 등)은 조문상 확인되지 않아 답변드리기 어렵습니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">80.3s</span></summary>
+<div class="ans"><h2>결론 요약</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>근거 규정·조</th>
+<th>신청 방식</th>
+<th>허가권자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학부생</td>
+<td>울산대학교 학칙(2-1-1) <strong>제20조·제21조</strong>, 학사운영 규정(3-3-1) <strong>제5조·제6조·제7조</strong>(군입대는 제8조~제11조)</td>
+<td>사유별 증빙서류 + 일반휴학원을 <strong>교무처</strong>에 제출, <strong>신청 기한 명시</strong></td>
+<td><strong>총장</strong></td>
+</tr>
+<tr>
+<td>일반대학원생</td>
+<td>일반대학원 학칙(2-1-2) <strong>제14조</strong></td>
+<td>휴학원 제출(제출처·기한 조문 없음), 병역·임신·출산·육아 시 관련 증명서류 제출</td>
+<td><strong>총장</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>1. 학부생</h2>
+<p><strong>학칙 2-1-1 제20조(휴학)</strong> — 실체적 요건:</p>
+<blockquote>
+<p>"질병, 창업, 병역, 임신ㆍ출산ㆍ육아…, 가사사정, 학사유급, 기타 부득이한 사유로 해당학기 수업일수의 4분의 1이상 결석을 요할 때는 총장의 허가를 받아 휴학할 수 있다."</p>
+</blockquote>
+<p><strong>학사운영 규정 3-3-1 제5조(휴학의 구분)</strong> — 휴학을 ①일반휴학 ②군입대휴학으로 구분합니다.</p>
+<p><strong>3-3-1 제6조(일반휴학 절차)</strong> — 절차의 핵심:</p>
+<blockquote>
+<p>"① 일반휴학을 원하는 학생은 매 학기 등록 기간 또는 등록한 경우는 학기 개시 후 90일이 경과하기 전에 제4항의 증빙서류와 함께 일반휴학원을 교무처에 제출하여 총장의 허가를 받아야 한다. 다만, 질병, 임신ㆍ출산ㆍ육아, 기타 부득이한 사유로 인한 경우에는 학기 종강일 이전까지 신청할 수 있다.
+② 이전 휴학기간에 계속하여 휴학하고자 하는 학생은 다시 휴학원을 제출하여 총장의 허가를 받아야 한다."</p>
+</blockquote>
+<p>같은 조 제3항은 <strong>휴학 불가 대상</strong>(유기정학 이상 징계처분 중인 학생, 첫 학기 재학 중인 신입생 — 질병 등 부득이한 사유 시 총장 허가로 예외, 학사학위취득유예자)을, 제4항은 <strong>사유별 증빙서류</strong>(질병: 의료기관 진단서 4주 이상 / 창업: 창업새싹이음센터장 추천서 / 임신·출산·육아: 임신·출산확인서 또는 가족관계증명서 등 / 기타: 관련 증빙자료)를 정하고 있습니다.</p>
+<p><strong>기간</strong>은 학칙 제21조 및 3-3-1 제7조에 따라 1회 2개 학기·재적 중 통산 6개 학기를 초과할 수 없고(단, 병역 휴학은 1회 2개 학기 초과 가능 — 학칙 제21조제1항 단서), 질병·창업·임신출산육아 등은 산입 제외됩니다.</p>
+<p><strong>군입대휴학</strong>은 별도로 3-3-1 제9조에 따라 "입영통지서 등 복무를 입증할 수 있는 증명서를 첨부한 군입대휴학원을 제출"해야 하며, 의무 복무기간을 초과해 복무하려면 군복무 확인서를 첨부해 휴학기간 연장 신청을 해야 합니다(같은 조 제4항).</p>
+<h2>2. 일반대학원생</h2>
+<p><strong>일반대학원 학칙 2-1-2 제14조(휴학)</strong>가 유일한 근거 조문입니다:</p>
+<blockquote>
+<p>"① 질병, 병역, 기타 부득이한 사유로 인하여 휴학하고자 할 때에는 휴학원을 제출하여 총장의 허가를 얻어야 한다.
+② 휴학기간은 1회에 2개 학기를 초과할 수 없으며, 통산하여 석사과정에 있어서는 4개 학기, 박사과정 및 통합과정은 6개 학기를 초과할 수 없다. 다만, 군복무기간과 임신·출산·육아기간(통산 2년 이내 한함)은 휴학기간에 산입하지 아니한다. 입영통지서사본, 임신·출산확인서, 가족관계 증명서 등 관련 증명서류를 제출하여 신청한다…
+③ 등록기간중에 휴학원을 제출하여 허가를 얻은 자에게는 그 학기의 등록금을 면제할 수 있다."</p>
+</blockquote>
+<h2>3. 차이점</h2>
+<ol>
+<li><strong>규정 층위</strong>: 학부생은 학칙(2-1-1 제20·21조)에 더해 하위 규정인 학사운영 규정(3-3-1) 제3장이 절차를 상세히 정하지만, 일반대학원생은 학칙 2-1-2 제14조 한 조문에 요건·절차·기간이 함께 규정되어 있습니다. 대학원 학사운영 규정(3-3-3)을 검색했으나 휴학 신청 절차를 정한 조문은 확인되지 않았습니다(제5의2조에 복학생 등록 관련 언급만 있음).</li>
+<li><strong>신청 기한</strong>: 학부생은 "등록 기간 또는 학기 개시 후 90일 경과 전"(질병·임신출산육아 등은 종강일 이전)이라는 명시적 기한이 있으나, 대학원 학칙 제14조에는 신청 기한 규정이 없습니다.</li>
+<li><strong>제출처</strong>: 학부생은 <strong>교무처</strong>로 명시(3-3-1 제6조제1항). 일반대학원생의 제출처는 학칙 제14조에 명시되어 있지 않고, 검색된 다른 규정에서도 확인되지 않았습니다.</li>
+<li><strong>휴학 제한 사유</strong>: 학부생에게는 징계처분 중·첫 학기 신입생·학사학위취득유예자 제한(3-3-1 제6조제3항)이 있으나, 일반대학원 학칙에는 대응 규정이 확인되지 않습니다.</li>
+<li><strong>기간 한도</strong>: 학부생은 통산 6개 학기, 대학원생은 석사 4개 학기·박사 및 통합과정 6개 학기.</li>
+<li><strong>군입대휴학의 별도 절차</strong>: 학부생은 일반휴학과 군입대휴학이 구분되어 전환·연장·성적처리(3-3-1 제8~11조, 제45조)까지 규율되나, 대학원생은 학칙 제14조제2항에서 군복무기간을 기간 산입에서 제외한다는 취지만 규정합니다.</li>
+<li><strong>등록금 면제</strong>: 대학원 학칙 제14조제3항은 등록기간 중 휴학 허가자의 등록금 면제를 명시하나, 학부생 관련 조문에서는 확인되지 않았습니다.</li>
+</ol>
+<h2>유의사항</h2>
+<ul>
+<li>허가권자는 <strong>양쪽 모두 총장</strong>입니다. 다만 특수대학원(교육·정책·경영·산업대학원 등)은 각 대학원 학사운영 규정(예: 교육대학원 3-3-7 제7조, 산업대학원 3-3-16 제8조)에 따라 <strong>원장의 허가</strong>를 받고 각 <strong>교학행정실</strong>에 제출하도록 되어 있어 다릅니다. 질문의 "일반대학원"에는 해당하지 않습니다.</li>
+<li>학사운영 규정 3-3-1 제2조제2항은 제3장(휴학과 복학)을 "전 학생에게 적용"한다고 하나, 같은 조 제1항이 "따로 규정된 사항 이외에는"이라고 하고 일반대학원 학칙 제14조가 휴학을 따로 규정하고 있어, 대학원생에게 3-3-1 제6조의 절차가 그대로 적용되는지 여부는 조문만으로는 확정되지 않습니다. 실무 적용은 교무처·대학원 교학행정실에 확인하시기 바랍니다.</li>
+</ul></div></details><details><summary>Claude Sonnet 5 <span class="t">28.5s</span></summary>
+<div class="ans"><h2>답변</h2>
+<p><strong>학부생</strong>: 「학사운영 규정」(규정번호 3-3-1) <strong>제6조(일반휴학 절차)</strong>
+<strong>일반대학원생</strong>: 「일반대학원 학칙」(규정번호 2-1-2) <strong>제14조(휴학)</strong></p>
+<h3>신청·허가 절차 비교</h3>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>학부생 (학사운영 규정 제6조)</th>
+<th>일반대학원생 (일반대학원 학칙 제14조)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>신청 시기</strong></td>
+<td>매 학기 등록 기간 또는, 등록한 경우 학기 개시 후 90일 경과 전. 질병·임신·출산·육아·기타 부득이한 사유는 종강일 이전까지 가능(①)</td>
+<td>조문상 시기 제한 명시 없음. 등록기간 중 휴학원을 제출하면 그 학기 등록금 면제 가능(③)이라는 점만 규정</td>
+</tr>
+<tr>
+<td><strong>제출처·허가권자</strong></td>
+<td>일반휴학원 + 증빙서류를 <strong>교무처</strong>에 제출, <strong>총장</strong>의 허가(①)</td>
+<td>휴학원(+ 입영통지서 사본, 임신·출산확인서, 가족관계증명서 등)을 제출, <strong>총장</strong>의 허가(①) — 두 규정 모두 허가권자는 총장으로 동일</td>
+</tr>
+<tr>
+<td><strong>제한 대상</strong></td>
+<td>③에 따라 유기정학 이상 징계처분 중인 학생, 첫 학기 재학 중인 신입생(질병·부득이한 사유 시 예외적으로 허가 가능), 학사학위취득유예자는 일반휴학 불가</td>
+<td>별도의 신청 제한 대상 규정 없음</td>
+</tr>
+<tr>
+<td><strong>사유별 증빙서류</strong></td>
+<td>질병(4주 이상 진단서), 창업(창업새싹이음센터장 추천서), 임신·출산·육아(임신·출산확인서 또는 가족관계증명서), 기타(관련 증빙자료)로 세분화(④)</td>
+<td>질병·병역·기타 부득이한 사유로 포괄 규정, 입영통지서 사본·임신출산확인서·가족관계증명서 등 관련서류 제출(①②)</td>
+</tr>
+<tr>
+<td><strong>연속 휴학</strong></td>
+<td>이전 휴학기간에 계속 휴학하려면 다시 휴학원을 제출하여 총장 허가 필요(②)</td>
+<td>별도 규정 없음. 다만 휴학기간 총량 제한이 있음(②: 1회 2개 학기 초과 불가, 통산 석사 4개 학기·박사 및 통합과정 6개 학기 초과 불가, 군복무·임신출산육아기간은 산입 제외)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>핵심 차이</strong>: 학부생은 학사운영 규정 제6조에 따라 신청 시기(등록기간~학기 개시 후 90일)와 신청 불가 대상(신입생 첫 학기 등)이 구체적으로 규정되어 있고 사유별 증빙서류가 세분화된 반면, 일반대학원생은 일반대학원 학칙 제14조에 따라 시기 제한 없이 사유 발생 시 휴학원을 제출하여 총장 허가를 받되, 대신 휴학 가능 총 기간(석사 4학기·박사/통합과정 6학기)이 명시적으로 제한된다는 점이 다릅니다.</p></div></details><details><summary>Claude Haiku 4.5 <span class="t">28.6s</span></summary>
+<div class="ans"><h2>휴학 절차 비교</h2>
+<h3>1. 학부생 - 학사운영 규정 제6조(일반휴학 절차)</h3>
+<p><strong>규정명</strong>: 학사운영 규정(3-3-1)<br />
+<strong>조항</strong>: 제6조</p>
+<p><strong>신청 시기</strong>:
+- 매 학기 등록 기간 또는 학기 개시 후 90일이 경과하기 전
+- 질병, 임신·출산·육아, 기타 부득이한 사유의 경우는 학기 종강일 이전까지</p>
+<p><strong>허가</strong>: 총장의 허가</p>
+<p><strong>주요 특징</strong>:
+- 사유별로 제출 증빙서류가 다름(질병-4주 이상 진단서, 창업-추천서, 임신·출산·육아-확인서 등)
+- 신입생(첫 학기 재학 중)은 특별한 사유 없이는 휴학 불가
+- 휴학 신청서를 교무처에 제출</p>
+<hr />
+<h3>2. 일반대학원생 - 일반대학원 학칙 제14조(휴학)</h3>
+<p><strong>규정명</strong>: 일반대학원 학칙(2-1-2)<br />
+<strong>조항</strong>: 제14조</p>
+<p><strong>신청 시기</strong>:
+- 규정상 특정 시기 제한이 명시되지 않음 (신청 절차만 규정)</p>
+<p><strong>허가</strong>: 총장의 허가</p>
+<p><strong>주요 특징</strong>:
+- <strong>휴학 기간 제한</strong>: 
+  - 1회에 2개 학기를 초과할 수 없음
+  - 석사과정: 통산 4개 학기 초과 불가
+  - 박사과정 및 통합과정: 통산 6개 학기 초과 불가
+  - 단, 군복무·임신·출산·육아 기간(2년 이내)은 제외
+- 육아휴학 대상 자녀는 만 8세 이하에 한정
+- 등록기간 중 신청 시 그 학기 등록금 면제 가능</p>
+<hr />
+<h3>주요 차이점</h3>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>학부생</th>
+<th>일반대학원생</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>규정</td>
+<td>학사운영 규정 제6조</td>
+<td>일반대학원 학칙 제14조</td>
+</tr>
+<tr>
+<td>신청 시기 제한</td>
+<td>명확히 규정(등록 기간 또는 학기 개시 후 90일 내)</td>
+<td>특정 시기 제한 명시 없음</td>
+</tr>
+<tr>
+<td>휴학 기간 제한</td>
+<td>명시되지 않음</td>
+<td>명확히 규정(석사 4학기, 박사 6학기)</td>
+</tr>
+<tr>
+<td>등록금</td>
+<td>일반적인 등록금 규정 따름</td>
+<td>등록 기간 중 신청 시 면제 가능</td>
+</tr>
+<tr>
+<td>증빙서류</td>
+<td>사유별로 세분화</td>
+<td>휴학원에 "입영통지서, 임신·출산확인서, 진단서 등" 명시</td>
+</tr>
+</tbody>
+</table></div></details><details><summary>gemma-4-26b-a4b <span class="t">96.0s</span></summary>
+<div class="ans"><p>학부생과 일반대학원생의 휴학 절차(신청 및 허가)에 관한 규정과 차이점은 다음과 같습니다.</p>
+<h3>1. 학부생</h3>
+<ul>
+<li><strong>근거 규정:</strong> [3-3-1] 학사운영 규정 제6조(일반휴학 절차)</li>
+<li><strong>신청 및 허가 절차:</strong><ul>
+<li><strong>신청:</strong> 일반휴학을 원하는 학생은 매 학기 등록 기간 또는 등록한 경우 학기 개시 후 90일이 경과하기 전에 증빙서류와 함께 <strong>일반휴학원</strong>을 <strong>교무처</strong>에 제출해야 합니다. 다만, 질병, 임신·출산·육아, 기타 부득이한 사유로 인한 경우에는 학기 종강일 이전까지 신청할 수 있습니다.</li>
+<li><strong>허가:</strong> <strong>총장</strong>의 허가를 받아야 합니다.</li>
+</ul>
+</li>
+</ul>
+<h3>2. 일반대학원생</h3>
+<ul>
+<li><strong>근거 규정:</strong> [2-1-2] 일반대학원 학칙 제14조(휴학)</li>
+<li><strong>신청 및 허가 절차:</strong><ul>
+<li><strong>신청:</strong> 질병, 병역, 기타 부득이한 사유로 휴학하고자 할 때 <strong>휴학원</strong>과 관련 증명서류(입영통지서 사본, 임신·출산확인서, 가족관계 증명서 등)를 제출해야 합니다.</li>
+<li><strong>허가:</strong> <strong>총장</strong>의 허가를 얻어야 합니다.</li>
+</ul>
+</li>
+</ul>
+<h3>3. 주요 차이점</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">구분</th>
+<th style="text-align: left;">학부생 ([3-3-1] 학사운영 규정)</th>
+<th style="text-align: left;">일반대학원생 ([2-1-2] 일반대학원 학칙)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>제출처</strong></td>
+<td style="text-align: left;"><strong>교무처</strong></td>
+<td style="text-align: left;">규정상 명시되지 않음 (총장에게 허가 요청)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>신청 시기</strong></td>
+<td style="text-align: left;">등록 기간 또는 학기 개시 후 90일 이내 (단, 부득이한 사유 시 종강 전까지)</td>
+<td style="text-align: left;">별도의 시기 제한 명시 없음</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>휴학 기간 및 특례</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">휴학 기간 제한(석사 4학기, 박사/통합 6학기) 및 군복무·임신·출산·육아 기간의 휴학 기간 산입 제외 규정 존재</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>증빙서류 상세</strong></td>
+<td style="text-align: left;">사유별(질병, 창업, 임신·출산·육아 등) 증빙서류가 상세히 규정됨</td>
+<td style="text-align: left;">입영통지서, 임신·출산확인서, 가족관계 증명서 등 예시가 규정됨</td>
+</tr>
+</tbody>
+</table></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">14.1s</span></summary>
+<div class="ans"><p>학부생과 일반대학원생의 휴학 절차(신청·허가)는 각각 다음 규정에 따릅니다.</p>
+<hr />
+<h2>1. 학부생 — 「학사운영 규정」 제6조(일반휴학 절차)</h2>
+<p><strong>근거 규정:</strong> 학사운영 규정(3-3-1) 제6조(일반휴학 절차), 제5조(휴학의 구분), 제7조(일반휴학 기간)</p>
+<p><strong>신청 절차:</strong>
+- 일반휴학을 원하는 학생은 <strong>매 학기 등록 기간</strong> 또는 <strong>등록한 경우 학기 개시 후 90일이 경과하기 전</strong>에, 제4항의 증빙서류와 함께 <strong>일반휴학원을 교무처에 제출</strong>하여 <strong>총장의 허가</strong>를 받아야 합니다.
+- 다만, 질병·임신·출산·육아·기타 부득이한 사유로 인한 경우에는 <strong>학기 종강일 이전까지</strong> 신청할 수 있습니다.
+- 이전 휴학기간에 계속하여 휴학하고자 하는 학생은 다시 휴학원을 제출하여 총장의 허가를 받아야 합니다.</p>
+<p><strong>제출 증빙서류(사유별):</strong>
+1. 질병: 의료기관의 진단서(4주 이상)
+2. 창업: 창업새싹이음센터장의 추천서
+3. 임신·출산·육아: 임신·출산확인서 또는 가족관계증명서 등 증빙자료
+4. 기타 부득이한 사유: 관련 증빙자료</p>
+<p><strong>휴학 제한 대상:</strong>
+- 유기정학 이상의 징계처분 중인 학생
+- 첫 학기 재학 중인 신입생(다만 질병·기타 부득이한 사유는 총장 허가로 가능)
+- 학사학위취득유예자</p>
+<p><strong>휴학 기간:</strong> 1회에 2개 학기를 초과하지 못하며, 재적기간 중 통산 6개 학기를 초과할 수 없습니다. 다만 질병(2개 학기), 창업(4개 학기), 임신·출산·육아(자녀 1인당 4개 학기) 등은 휴학기간에 산입하지 않습니다.</p>
+<hr />
+<h2>2. 일반대학원생 — 「일반대학원 학칙」 제14조(휴학)</h2>
+<p><strong>근거 규정:</strong> 일반대학원 학칙(2-1-2) 제14조(휴학)</p>
+<p><strong>신청 절차:</strong>
+- 질병·병역·기타 부득이한 사유로 인하여 휴학하고자 할 때에는 <strong>휴학원을 제출하여 총장의 허가</strong>를 얻어야 합니다.</p>
+<p><strong>제출 증빙서류:</strong>
+- 입영통지서 사본, 임신·출산확인서, 가족관계 증명서 등 관련 증명서류를 제출하여 신청합니다.
+- 육아휴학의 양육대상 자녀 나이는 <strong>만 8세 이하</strong>에 한합니다.</p>
+<p><strong>휴학 기간:</strong>
+- 1회에 2개 학기를 초과할 수 없으며, 통산하여 <strong>석사과정은 4개 학기</strong>, <strong>박사과정 및 통합과정은 6개 학기</strong>를 초과할 수 없습니다.
+- 다만, 군복무기간과 임신·출산·육아기간(통산 2년 이내 한함)은 휴학기간에 산입하지 않습니다.</p>
+<p><strong>등록금 면제:</strong> 등록기간 중에 휴학원을 제출하여 허가를 얻은 자에게는 그 학기의 등록금을 면제할 수 있습니다.</p>
+<hr />
+<h2>3. 주요 차이점 요약</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>학부생 (학사운영 규정 제6조)</th>
+<th>일반대학원생 (일반대학원 학칙 제14조)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>근거 규정</strong></td>
+<td>학사운영 규정 제6조(일반휴학 절차)</td>
+<td>일반대학원 학칙 제14조(휴학)</td>
+</tr>
+<tr>
+<td><strong>신청 기한</strong></td>
+<td>등록 기간 또는 등록 후 학기 개시 90일 전까지 (질병·임신·출산·육아·부득이한 사유는 종강일 전까지)</td>
+<td>별도 기한 명시 없음(사유 발생 시)</td>
+</tr>
+<tr>
+<td><strong>신청 사유</strong></td>
+<td>질병, 창업, 임신·출산·육아, 가사사정, 학사유급, 기타 부득이한 사유(일반휴학) / 병역(군입대휴학)</td>
+<td>질병, 병역, 기타 부득이한 사유</td>
+</tr>
+<tr>
+<td><strong>제출 기관</strong></td>
+<td>교무처</td>
+<td>(규정상 명시 없으나) 휴학원 제출</td>
+</tr>
+<tr>
+<td><strong>허가권자</strong></td>
+<td>총장</td>
+<td>총장</td>
+</tr>
+<tr>
+<td><strong>증빙서류</strong></td>
+<td>사유별로 세분화(질병: 4주 이상 진단서, 창업: 센터장 추천서 등)</td>
+<td>입영통지서 사본, 임신·출산확인서, 가족관계 증명서 등</td>
+</tr>
+<tr>
+<td><strong>휴학 기간</strong></td>
+<td>1회 2개 학기, 통산 6개 학기 초과 불가 (질병·창업·임신출산육아 등 일부 불산입)</td>
+<td>1회 2개 학기, 석사 통산 4개 학기·박사/통합 통산 6개 학기 초과 불가 (군복무·임신출산육아 통산 2년 이내 불산입)</td>
+</tr>
+<tr>
+<td><strong>육아 대상 자녀 나이</strong></td>
+<td>만 12세 이하 또는 초등학교 6학년 이하(신체·정신상 장애로 장기 요양 필요 시 16세 이하 고등학교 1학년 이하)</td>
+<td>만 8세 이하</td>
+</tr>
+<tr>
+<td><strong>등록금 처리</strong></td>
+<td>별도 규정 없음</td>
+<td>등록기간 중 휴학원 제출·허가 시 해당 학기 등록금 면제 가능</td>
+</tr>
+<tr>
+<td><strong>휴학 제한</strong></td>
+<td>유기정학 이상 징계자, 첫 학기 신입생(질병·부득이한 사유 제외), 학사학위취득유예자</td>
+<td>별도 제한 규정 없음(조문상)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>결론:</strong> 학부생은 「학사운영 규정」 제6조에 따라 교무처에 일반휴학원을 제출하여 총장의 허가를 받으며, 사유별 증빙서류와 신청 기한(등록 기간 또는 90일 이내, 예외 시 종강일 전)이 구체적으로 정해져 있고 휴학 제한 대상도 명시되어 있습니다. 반면 일반대학원생은 「일반대학원 학칙」 제14조에 따라 휴학원을 제출하여 총장의 허가를 받으며, 병역 사유가 별도로 인정되고, 석사·박사 과정별로 통산 휴학 기간 상한이 다르며, 등록기간 중 휴학 시 등록금 면제 규정이 있는 점 등이 학부생과 다릅니다.</p></div></details></div><div class="qcard">
+<h4>Q6. 학부 장학금 지급의 근거 조항과 일반대학원 장학금의 근거 조항을 각각 알려줘.</h4>
+<p class="meta">유형: multi · 정답 조문: 2-1-1 제68조, 2-1-2 제27조 · 기대 답: 학칙 제68조(장학금지급), 일반대학원 학칙 제27조(장학금)</p>
+<details><summary>Claude Fable 5 <span class="t">35.6s</span></summary>
+<div class="ans"><p>학부와 일반대학원의 장학금 근거 조항은 각각 다음과 같습니다.</p>
+<h2>학부 장학금</h2>
+<p><strong>「울산대학교 학칙」(2-1-1) 제68조(장학금지급)</strong> 가 기본 근거입니다.</p>
+<blockquote>
+<p>① 학업성적이 우수하고 품행이 방정한 자, 가정형편이 곤란한 자, 특기자, 기타 장학금지급 대상이 된다고 인정되는 학생에게 장학금을 지급할 수 있다.
+② 장학금지급에 관한 세부사항은 총장이 따로 정한다.</p>
+</blockquote>
+<p>학칙 제68조 제2항의 위임에 따른 세부 규정이 <strong>「장학금 지급 규정」(3-4-3)</strong> 입니다. 제1조(목적)는 "울산대학교에 재학(신·편입생 포함)하는 학생들의 … 장학금을 합리적이고 효율적으로 운영하는데 필요한 사항을 규정함"이라 정하고, 제3조(적용)는 "장학생 선발과 장학금 지급은 법령 또는 각 장학단체에서 정한 기준을 제외하고는 이 규정에 의한다"고 규정합니다.</p>
+<h2>일반대학원 장학금</h2>
+<p><strong>「일반대학원 학칙」(2-1-2) 제27조(장학금)</strong> 가 기본 근거입니다.</p>
+<blockquote>
+<p>학업성적이 우수한 학생에게는 장학금을 지급할 수 있으며 지급 규정은 따로 정한다.</p>
+</blockquote>
+<p>이에 따라 따로 정한 규정이 <strong>「대학원, 전문대학원 및 특수대학원 장학금 지급 규정」(3-4-4)</strong> 입니다. 제2조(적용범위)는 "대학원의 장학생 선정과 장학금의 지급은 국가기관 또는 교외 인사나 각 장학단체에서 따로 정한 경우를 제외하고는 이 규정에 의한다"고 하고, 제6조(장학금의 종류)에서 일반장학금·성적우수 장학금, 우수신입생 장학금, 조교 장학금, 외국인 장학금, 글로컬 장학금(2026. 2. 1. 신설) 등 11종을 열거하며, 제7조에서 일반장학금 및 성적우수 장학금의 지급 요건을 정하고 있습니다.</p>
+<p>정리하면, 학부는 <strong>학칙 제68조 → 장학금 지급 규정(3-4-3)</strong>, 일반대학원은 <strong>일반대학원 학칙 제27조 → 대학원, 전문대학원 및 특수대학원 장학금 지급 규정(3-4-4)</strong> 의 체계입니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">56.1s</span></summary>
+<div class="ans"><p>두 계통의 근거 조항을 각각 확인했습니다.</p>
+<hr />
+<h2>1. 학부 장학금 지급의 근거</h2>
+<h3>상위 근거 — 학칙</h3>
+<p><strong>「울산대학교 학칙」(2-1-1) 제68조(장학금지급)</strong></p>
+<blockquote>
+<p>① 학업성적이 우수하고 품행이 방정한 자, 가정형편이 곤란한 자, 특기자, 기타 장학금지급 대상이 된다고 인정되는 학생에게 장학금을 지급할 수 있다.
+② 장학금지급에 관한 세부사항은 총장이 따로 정한다.</p>
+</blockquote>
+<h3>세부 근거 — 규정</h3>
+<p>학칙 제68조 제2항의 위임에 따른 규정이 <strong>「장학금 지급 규정」(3-4-3, 2022. 3. 1. 시행)</strong> 입니다.</p>
+<ul>
+<li><strong>제1조(목적)</strong>: "이 규정은 울산대학교(이하 "본 대학교"이라 한다)에 재학(신·편입생 포함)하는 학생들의 학구열을 고취하며 유능한 인재를 육성하기 위한 장학금을 합리적이고 효율적으로 운영하는데 필요한 사항을 규정함을 목적으로 한다."</li>
+<li><strong>제3조(적용)</strong>: "장학생 선발과 장학금 지급은 법령 또는 각 장학단체에서 정한 기준을 제외하고는 이 규정에 의한다."</li>
+<li><strong>제10조(지급 방법)</strong>: "장학생으로 선발된 자에 대한 장학금 지급은 매학기 등록금 수납시 감면 조치하여 수납함을 원칙으로 한다."</li>
+<li><strong>제4조(장학위원회 설치와 운용)</strong>: 장학제도 개선·장학금 운영·장학생 선발 심의를 위한 장학위원회 설치 (관련 규정: 「장학위원회 규정」 4-0-34)</li>
+</ul>
+<hr />
+<h2>2. 일반대학원 장학금 지급의 근거</h2>
+<h3>상위 근거 — 학칙</h3>
+<p><strong>「일반대학원 학칙」(2-1-2) 제27조(장학금)</strong></p>
+<blockquote>
+<p>학업성적이 우수한 학생에게는 장학금을 지급할 수 있으며 지급 규정은 따로 정한다.</p>
+</blockquote>
+<h3>세부 근거 — 규정</h3>
+<p>위 "따로 정한다"에 해당하는 규정이 <strong>「대학원, 전문대학원 및 특수대학원 장학금 지급 규정」(3-4-4, 2026. 2. 1. 시행)</strong> 이며, 이 중 <strong>제2장 「대학원 장학금」(제6조~제12조)</strong> 이 일반대학원에 적용됩니다.</p>
+<ul>
+<li><strong>제1조(목적)</strong>: "이 규정은 울산대학교 대학원, 전문대학원 및 특수대학원(이하 "대학원"이라 한다)의 장학생 선정과 장학금의 지급에 관한 사항을 규정함을 목적으로 한다."</li>
+<li><strong>제2조(적용범위)</strong>: "대학원의 장학생 선정과 장학금의 지급은 국가기관 또는 교외 인사나 각 장학단체에서 따로 정한 경우를 제외하고는 이 규정에 의한다."</li>
+<li><strong>제3조(지급자)</strong>: "각종 장학금의 수급자수와 금액은 대학원은 대학원위원회, 전문대학원 및 특수대학원은 각 대학원운영위원회의 심의를 거쳐 총장이 정한다."</li>
+<li><strong>제6조(장학금의 종류)</strong>: 일반장학금 및 성적우수 장학금, 우수신입생 장학금, 국가기관·외부인사·장학단체 장학금, 교직원 및 교직원 가족 장학금, 조교 장학금, 외국인 장학금, 특별 장학금, 산학 장학금, 공무원 장학금, 공공기관 장학금, 글로컬 장학금 (11종)</li>
+<li><strong>제7조(일반장학금 및 성적우수 장학금)</strong>: 재학생 중 학업성적 우수자로 학과장 추천을 받은 자에게 지급하며, 수혜자는 연구 및 학부생 교육 보조 의무를 짐</li>
+</ul>
+<hr />
+<h2>요약 비교</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>학칙 근거</th>
+<th>규정 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학부</td>
+<td>울산대학교 학칙(2-1-1) 제68조</td>
+<td>장학금 지급 규정(3-4-3)</td>
+</tr>
+<tr>
+<td>일반대학원</td>
+<td>일반대학원 학칙(2-1-2) 제27조</td>
+<td>대학원·전문대학원·특수대학원 장학금 지급 규정(3-4-4) 제2장</td>
+</tr>
+</tbody>
+</table>
+<p><strong>보충 참고</strong>: 3-4-3 규정 제1조의 문언 자체는 "본 대학교에 재학하는 학생"으로 되어 있어 조문상 "학부"라고 명시되어 있지는 않습니다. 다만 3-4-4 제2조가 대학원 장학은 3-4-4에 의한다고 정하고 있어, 결과적으로 3-4-3은 학부 학생에게 적용되는 구조입니다. 이 부분은 조문 원문의 명시가 아니라 두 규정의 적용범위 조항을 대조한 해석입니다.</p>
+<p>이 밖에 「이사장 특별장학 규정」(3-4-9), 「근로장학생 운용 규정」(3-4-5), 「국가장학( )유형 운영 규정」(3-4-12) 등 개별 장학 유형별 규정이 별도로 존재합니다.</p></div></details><details><summary>Claude Sonnet 5 <span class="t">36.7s</span></summary>
+<div class="ans"><p>Search 결과에 근거해 답변드립니다.</p>
+<h2>1. 학부 장학금 지급의 근거 조항</h2>
+<p><strong>모(母) 근거 — 학칙</strong>
+- <strong>울산대학교 학칙(2-1-1) 제68조(장학금지급)</strong></p>
+<blockquote>
+<p>① 학업성적이 우수하고 품행이 방정한 자, 가정형편이 곤란한 자, 특기자, 기타 장학금지급 대상이 된다고 인정되는 학생에게 장학금을 지급할 수 있다.
+② 장학금지급에 관한 세부사항은 총장이 따로 정한다.</p>
+</blockquote>
+<p><strong>시행 세칙 — 장학금 지급 규정(3-4-3)</strong>
+- <strong>제1조(목적)</strong>: "울산대학교에 재학(신·편입생 포함)하는 학생들의 학구열을 고취하며 유능한 인재를 육성하기 위한 장학금을 합리적이고 효율적으로 운영하는데 필요한 사항을 규정함을 목적으로 한다."
+- <strong>제5조(장학 종류 및 지급기준)</strong>: 교내장학(신입생장학·편입생장학·재학생장학)과 교외장학으로 구분하여 지급기준 정함.
+- <strong>제6조(장학생 선발대상)</strong>, <strong>제10조(지급 방법)</strong>, <strong>제12조(중복지원)</strong> 등이 구체적 지급 절차를 규정.</p>
+<p>즉, 학부는 학칙 제68조가 총괄 근거이고, 세부 지급 사항은 「장학금 지급 규정」(규정번호 3-4-3)이 별도로 정하고 있습니다.</p>
+<h2>2. 일반대학원 장학금의 근거 조항</h2>
+<p><strong>모(母) 근거 — 일반대학원 학칙</strong>
+- <strong>일반대학원 학칙(2-1-2) 제27조(장학금)</strong></p>
+<blockquote>
+<p>"학업성적이 우수한 학생에게는 장학금을 지급할 수 있으며 지급 규정은 따로 정한다."</p>
+</blockquote>
+<p><strong>시행 세칙 — 대학원, 전문대학원 및 특수대학원 장학금 지급 규정(3-4-4)</strong>
+- <strong>제2조(적용범위)</strong>: "대학원의 장학생 선정과 장학금의 지급은 국가기관 또는 교외 인사나 각 장학단체에서 따로 정한 경우를 제외하고는 이 규정에 의한다."
+- <strong>제3조(지급자)</strong>: 수급자수와 금액은 대학원위원회 심의를 거쳐 총장이 정함.
+- <strong>제5조(장학금의 지급구분)</strong>: 수혜기간은 원칙상 1개 학기, 등록금 한도 내 중복 혜택 가능.
+- <strong>제6조(장학금의 종류)</strong>: 일반장학금·성적우수 장학금, 우수신입생 장학금 등 11개 유형 열거.
+- <strong>제7조(일반장학금 및 성적우수 장학금)</strong>: "재학생 중 학업성적이 우수한 자로서 학과장의 추천을 받은 자에게 일반장학금을 지급한다." 등 구체 지급 요건.</p>
+<p>즉, 일반대학원은 「일반대학원 학칙」 제27조가 총괄 근거이고, 세부 지급 사항은 「대학원, 전문대학원 및 특수대학원 장학금 지급 규정」(규정번호 3-4-4)의 제2장(제6조~제13조 등)에서 정하고 있습니다.</p></div></details><details><summary>Claude Haiku 4.5 <span class="t">34.0s</span></summary>
+<div class="ans"><h2>답변</h2>
+<h3>1. 학부 장학금 지급의 근거 조항</h3>
+<p><strong>「울산대학교 학칙」제68조(장학금지급)</strong></p>
+<pre><code>① 학업성적이 우수하고 품행이 방정한 자, 가정형편이 곤란한 자, 특기자, 
+   기타 장학금지급 대상이 된다고 인정되는 학생에게 장학금을 지급할 수 있다.
+② 장학금지급에 관한 세부사항은 총장이 따로 정한다.
+</code></pre>
+<p>학부 장학금의 세부 운영 규정은 <strong>「장학금 지급 규정」(규정번호 3-4-3)</strong>에서 규정하고 있습니다.</p>
+<hr />
+<h3>2. 일반대학원 장학금 지급의 근거 조항</h3>
+<p><strong>「일반대학원 학칙」제27조(장학금)</strong></p>
+<pre><code>학업성적이 우수한 학생에게는 장학금을 지급할 수 있으며 지급 규정은 따로 정한다.
+</code></pre>
+<p>일반대학원 장학금의 세부 운영 규정은 <strong>「대학원, 전문대학원 및 특수대학원 장학금 지급 규정」(규정번호 3-4-4)</strong>에서 규정하고 있으며, 주요 내용은 다음과 같습니다:</p>
+<p><strong>「대학원, 전문대학원 및 특수대학원 장학금 지급 규정」제7조(일반장학금 및 성적우수 장학금)</strong></p>
+<pre><code>① 재학생 중 학업성적이 우수한 자로서 학과장의 추천을 받은 자에게 
+   일반장학금을 지급한다.
+② 일반장학금 수혜학생의 학과별 배정인원은 대학원장학금운영지침에 따른다.
+③ 일반장학금 수혜자는 연구 및 학부생 교육 보조 의무를 지며, 
+   해당 사항은 각 학과(부)의 내규에 따른다.
+④ 신입생 중 입학성적이 우수한 자에게는 성적 우수 신입생 장학금을 지급할 수 있다.
+</code></pre></div></details><details><summary>gemma-4-26b-a4b <span class="t">30.2s</span></summary>
+<div class="ans"><p>울산대학교 규정에 따른 학부 및 일반대학원 장학금 지급의 근거 조항은 다음과 같습니다.</p>
+<p><strong>1. 학부 장학금 지급 근거</strong>
+*   <strong>규정명:</strong> [3-4-3 장학금 지급 규정]
+*   <strong>근거 조항:</strong>
+    *   <strong>제3조(적용):</strong> 장학생 선발과 장학금 지급은 법령 또는 각 장학단체에서 정한 기준을 제외하고는 이 규정에 의합니다.
+    *   <strong>제5조(장학 종류 및 지급기준):</strong> 장학의 종류는 교내장학과 교외장학으로 구분하며, 교내장학은 수혜 대상에 따라 신입생장학, 편입생장학, 재학생장학으로 구분합니다.</p>
+<p><strong>2. 일반대학원 장학금 지급 근거</strong>
+*   <strong>규정명:</strong> [3-4-4 대학원, 전문대학원 및 특수대학원 장학금 지급 규정]
+*   <strong>근거 조항:</strong>
+    *   <strong>제2조(적용범위):</strong> 대학원의 장학생 선정과 장학금의 지급은 국가기관 또는 교외 인사나 각 장학단체에서 따로 정한 경우를 제외하고는 이 규정에 의합니다.
+    *   <strong>제7조(일반장학금 및 성적우수 장학금):</strong> 재학생 중 학업성적이 우수한 자로서 학과장의 추천을 받은 자에게 일반장학금을 지급할 수 있습니다.</p></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">11.0s</span></summary>
+<div class="ans"><p>학부 장학금과 일반대학원 장학금의 근거 조항을 각각 정리해 드리겠습니다.</p>
+<hr />
+<h2>1. 학부 장학금 지급의 근거 조항</h2>
+<p>학부 장학금 지급의 근거는 크게 <strong>울산대학교 학칙</strong>과 <strong>장학금 지급 규정</strong>에서 찾을 수 있습니다.</p>
+<h3>(1) 울산대학교 학칙 제68조(장학금지급) [2-1-1]</h3>
+<blockquote>
+<p>① 학업성적이 우수하고 품행이 방정한 자, 가정형편이 곤란한 자, 특기자, 기타 장학금지급 대상이 된다고 인정되는 학생에게 장학금을 지급할 수 있다.<br />
+② 장학금지급에 관한 세부사항은 총장이 따로 정한다.</p>
+</blockquote>
+<ul>
+<li>학부 장학금을 지급할 수 있는 근거와 지급 대상, 그리고 세부사항을 총장이 정하도록 위임한 조항입니다.</li>
+</ul>
+<h3>(2) 장학금 지급 규정 제3조(적용) [3-4-3]</h3>
+<blockquote>
+<p>장학생 선발과 장학금 지급은 법령 또는 각 장학단체에서 정한 기준을 제외하고는 이 규정에 의한다.</p>
+</blockquote>
+<ul>
+<li>학부(교내) 장학생 선발과 장학금 지급의 일반 적용 규정입니다.</li>
+</ul>
+<h3>(3) 장학금 지급 규정 제5조(장학 종류 및 지급기준) [3-4-3]</h3>
+<blockquote>
+<p>① 장학의 종류에는 교내장학과 교외장학이 있으며, 교내장학은 수혜 대상에 따라 다음과 같이 구분한다.<br />
+1. 신입생장학<br />
+2. 편입생장학<br />
+3. 재학생장학<br />
+② 교내장학의 지급기준 및 세부사항은 별도의 내규로 정하되, 이 내규에서 정하지 않은 사항은 별도의 지침을 둘 수 있다.</p>
+</blockquote>
+<ul>
+<li>학부 장학의 종류(신입생·편입생·재학생장학)와 지급기준의 위임 구조를 정한 조항입니다.</li>
+</ul>
+<hr />
+<h2>2. 일반대학원 장학금의 근거 조항</h2>
+<p>일반대학원 장학금은 <strong>일반대학원 학칙</strong>과 <strong>대학원, 전문대학원 및 특수대학원 장학금 지급 규정</strong>에 근거합니다.</p>
+<h3>(1) 일반대학원 학칙 제27조(장학금) [2-1-2]</h3>
+<blockquote>
+<p>학업성적이 우수한 학생에게는 장학금을 지급할 수 있으며 지급 규정은 따로 정한다.</p>
+</blockquote>
+<ul>
+<li>일반대학원 장학금 지급의 근거 조항으로, 지급 규정을 따로 정하도록 위임하고 있습니다.</li>
+</ul>
+<h3>(2) 대학원, 전문대학원 및 특수대학원 장학금 지급 규정 제2조(적용범위) [3-4-4]</h3>
+<blockquote>
+<p>대학원의 장학생 선정과 장학금의 지급은 국가기관 또는 교외 인사나 각 장학단체에서 따로 정한 경우를 제외하고는 이 규정에 의한다.</p>
+</blockquote>
+<ul>
+<li>일반대학원을 포함한 대학원 장학금 지급의 적용 범위를 정한 조항입니다.</li>
+</ul>
+<h3>(3) 같은 규정 제6조(장학금의 종류) [3-4-4]</h3>
+<blockquote>
+<p>대학원 장학금은 다음 각호와 같으며, 세부사항은 대학원 장학별 운영지침에 따른다.<br />
+1. 일반장학금 및 성적우수 장학금<br />
+2. 우수신입생 장학금<br />
+3. 국가기관 및 외부인사 또는 장학단체 장학금<br />
+4. 교직원 및 교직원 가족 장학금<br />
+5. 조교 장학금<br />
+6. 외국인 장학금<br />
+7. 특별 장학금<br />
+8. 산학 장학금<br />
+9. 공무원 장학금<br />
+10. 공공기관 장학금<br />
+11. 글로컬 장학금</p>
+</blockquote>
+<ul>
+<li>일반대학원 장학금의 종류를 열거한 조항입니다.</li>
+</ul>
+<h3>(4) 같은 규정 제7조(일반장학금 및 성적우수 장학금) [3-4-4]</h3>
+<blockquote>
+<p>① 재학생 중 학업성적이 우수한 자로서 학과장의 추천을 받은 자에게 일반장학금을 지급한다.<br />
+② 일반장학금 수혜학생의 학과별 배정인원은 대학원장학금운영지침에 따른다.<br />
+③ 일반장학금 수혜자는 연구 및 학부생 교육 보조 의무를 지며, 해당 사항은 각 학과(부)의 내규에 따른다.<br />
+④ 신입생 중 입학성적이 우수한 자에게는 성적 우수 신입생 장학금을 지급할 수 있다.</p>
+</blockquote>
+<ul>
+<li>일반대학원 일반장학금 및 성적우수 장학금의 지급 요건과 절차를 정한 핵심 조항입니다.</li>
+</ul>
+<hr />
+<h3>요약</h3>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>근거 규정</th>
+<th>주요 조번호</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학부 장학금</td>
+<td>울산대학교 학칙</td>
+<td>제68조(장학금지급)</td>
+</tr>
+<tr>
+<td>학부 장학금</td>
+<td>장학금 지급 규정</td>
+<td>제3조(적용), 제5조(장학 종류 및 지급기준)</td>
+</tr>
+<tr>
+<td>일반대학원 장학금</td>
+<td>일반대학원 학칙</td>
+<td>제27조(장학금)</td>
+</tr>
+<tr>
+<td>일반대학원 장학금</td>
+<td>대학원, 전문대학원 및 특수대학원 장학금 지급 규정</td>
+<td>제2조(적용범위), 제6조(장학금의 종류), 제7조(일반장학금 및 성적우수 장학금)</td>
+</tr>
+</tbody>
+</table>
+<p>더 구체적인 지급기준이나 세부사항은 각 규정에서 위임하는 별도 내규·지침(대학원장학금운영지침, 대학원 장학별 운영지침 등)에 따르도록 되어 있습니다.</p></div></details></div><div class="qcard">
+<h4>Q7. 의과대학 교원의 연구년 신청자격은 일반 교원과 다른 규정을 따르나? 각각의 규정명과 조번호를 알려줘.</h4>
+<p class="meta">유형: multi · 정답 조문: 3-2-34 제4조, 3-2-37 · 기대 답: 의과대학은 별도의 의과대학 연구년제 규정 제4조(신청자격), 일반 교원은 교원 연구년에 관한 규정</p>
+<details><summary>Claude Fable 5 <span class="t">28.7s</span></summary>
+<div class="ans"><p>네, 다릅니다. 의과대학(간호학과 제외) 교원의 연구년은 별도 규정을 따릅니다.</p>
+<h2>근거</h2>
+<p><strong>「교원 연구년에 관한 규정」(3-2-37) 제1조(목적)</strong> 단서에 분리 근거가 명시되어 있습니다:</p>
+<blockquote>
+<p>"본 규정은 울산대학교 … 정년트랙 전임교원 … 의 학문발전과 연구풍토 조성을 위하여 시행하는 교원 연구년에 관한 사항을 규정함을 목적으로 한다. <strong>다만, 의과대학(간호학과 제외) 연구년제에 관한 규정은 따로 정한다.</strong>"</p>
+</blockquote>
+<h2>각각의 신청자격 규정</h2>
+<p><strong>일반 교원 — 「교원 연구년에 관한 규정」(3-2-37) 제4조(신청자격)</strong>
+1. 신규 임용일로부터 5년 11개월 이상(6개월 연구년은 2년 11개월 이상) 근무, 또는 파견·연구년 귀임 후 6년 이상(6개월 연구년은 3년 이상) 근무
+2. 정년퇴임까지 잔여 근무년수 3년 이상(6개월 연구년은 1년 6개월 이상)
+3. 최근 5년간(6개월 연구년은 3년간) 계열·직급별 연구업적 점수 요건 충족(예: 교수·부교수 인사계 연 70점, 이공계 100점, 예능계 105점 등)</p>
+<p><strong>의과대학 교원 — 「의과대학 연구년제 규정」(3-2-34) 제4조(신청자격)</strong>
+소속 병원(서울아산병원·울산대학교병원·강릉아산병원)별로 요건이 다르게 정해져 있습니다:
+- 서울아산병원: 최초 신청자는 신규임용일로부터 7년 이상 근무, 재신청자는 이전 연구년 종료일부터 사용기간의 7배 이상(최소 1년 이상) 재직한 교원 등
+- 울산대학교병원: 최초 신청자는 신규임용일로부터 3년 이상 근무한 교원 등
+- 강릉아산병원: 최초 신청자는 신규임용일로부터 7년 이상 근무, 재신청자는 연구년 종료일로부터 3년 이상 재직한 교원
+- 같은 조 제2항: 대학·부속병원·협력병원의 주요 보직 교원은 재임 중 신청은 가능하나 원칙적으로 보직 만료 후 연구년을 사용</p>
+<p>요약하면, 일반 교원은 3-2-37 제4조(근무년수 + 연구업적 점수 요건), 의과대학 교원(간호학과 제외)은 3-2-34 제4조(병원별 근무년수 요건, 업적 점수 요건 없음)를 따르며, 간호학과는 일반 규정(3-2-37)의 적용을 받습니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">38.5s</span></summary>
+<div class="ans"><p>네, <strong>다릅니다.</strong> 의과대학 교원은 별도 규정을 따릅니다.</p>
+<h2>근거: 두 규정의 적용 분리</h2>
+<p><strong>「교원 연구년에 관한 규정」(3-2-37) 제1조(목적)</strong></p>
+<blockquote>
+<p>본 규정은 울산대학교(이하"본교"라 한다) 정년트랙 전임교원(이하"교원"이라 한다)의 학문발전과 연구풍토 조성을 위하여 시행하는 교원 연구년에 관한 사항을 규정함을 목적으로 한다. <strong>다만, 의과대학(간호학과 제외) 연구년제에 관한 규정은 따로 정한다.</strong></p>
+</blockquote>
+<p><strong>「의과대학 연구년제 규정」(3-2-34) 제1조(목적)</strong></p>
+<blockquote>
+<p>이 규정은 울산대 의과대학(이하 "대학"이라 한다)에 재직하고 있는 정년트랙 전임교원(이하 "교원"이라 한다)의 연구 성과를 높이고 (…) 연구년제의 운용에 관한 사항을 규정함을 목적으로 한다.</p>
+</blockquote>
+<p>즉 <strong>의과대학(간호학과 제외) 교원 → 3-2-34</strong>, <strong>그 외 일반 교원 및 의과대학 간호학과 교원 → 3-2-37</strong> 입니다.</p>
+<h2>각각의 신청자격 조번호</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>규정명(규정번호)</th>
+<th>조번호</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 교원</td>
+<td>교원 연구년에 관한 규정 (3-2-37)</td>
+<td><strong>제4조(신청자격)</strong></td>
+</tr>
+<tr>
+<td>의과대학 교원</td>
+<td>의과대학 연구년제 규정 (3-2-34)</td>
+<td><strong>제4조(신청자격)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>신청자격 내용 비교 (원문 근거)</h2>
+<p><strong>3-2-37 제4조(신청자격)</strong> — 다음 요건을 모두 갖춰야 함
+1. 신규 임용일로부터 <strong>5년 11개월 이상</strong>(6개월 연구년은 2년 11개월 이상) 근무, 또는 파견·연구년 귀임 후 6년 이상(6개월 연구년은 3년 이상) 근무. 휴직·징계·직위해제 기간은 근무년수 산정에서 제외되며, 연구우수교수·봉사우수교수 선정 1회당 6개월 단축 가능(1년 연구년은 최대 1년, 6개월 연구년은 최대 6개월).
+2. 정년퇴임까지 <strong>잔여 근무년수 3년 이상</strong>(6개월 연구년은 1년 6개월 이상)
+3. 최근 5년간(6개월 연구년은 최근 3년간) 계열·직급별 <strong>연구업적 점수 요건</strong> 충족 (예: 교수·부교수 인사계 70점, 이공계 100점, 예능계 105점 / 조교수 인사계 65점, 이공계 95점, 예능계 100점 — 연간 기준)</p>
+<p><strong>3-2-34 제4조(신청자격)</strong> — 소속 병원별로 요건이 다름
+- <strong>서울아산병원</strong>: ① 최초 신청자는 신규임용일로부터 <strong>7년 이상</strong> 근무 ② 연구년 종료일부터 사용기간의 7배 이상 재직(최소 1년 이상) ③ 교비(해외) 파견 연장 전환 ④ 병원 운영상 사정(위원회 심의 + 총장 승인) ⑤ 위원회가 특별히 인정한 교원
+- <strong>울산대학교병원</strong>: ① 최초 신청자는 신규임용일로부터 <strong>3년 이상</strong> 근무 ② 해외연수·연구년 사용자는 병원 교원 최초임용일로부터 <strong>[(해외연수 년수 × 14) + (연구년 개월 수 × 2) + 3]년 이상</strong> 근무 (이전 연구년 종료일로부터 1년 이상, 해외연수 종료일로부터 사용기간 2배 이상) ③ 위원회가 특별히 인정한 교원
+- <strong>강릉아산병원</strong>: ① 최초 신청자는 신규임용일로부터 <strong>7년 이상</strong> 근무 ② 연구년 종료일로부터 <strong>3년 이상</strong> 재직</p>
+<p>또한 제4조 제2항은 "대학, 부속병원 및 협력병원의 주요 보직을 맡은 교원은 재임기간 동안 신청은 가능하나 보직 만료 후에 연구년을 사용하여야 한다"고 정하고 있습니다.</p>
+<h2>핵심 차이</h2>
+<ul>
+<li>3-2-37은 <strong>연구업적 점수 요건</strong>(제4조 제3호)과 <strong>잔여 근무년수 요건</strong>을 두지만, 3-2-34에는 이에 해당하는 조문이 검색되지 않았습니다.</li>
+<li>3-2-34는 <strong>소속 병원(서울아산·울산대학교·강릉아산)별로 근무년수 요건이 상이</strong>합니다.</li>
+<li>심의기구도 다릅니다: 3-2-37은 교무처장 경유 후 위원회 심의(제8조), 3-2-34는 <strong>교비파견및연구년제심의위원회</strong> 심의(제6조).</li>
+</ul>
+<p>우선 참고로, 3-2-34의 시행일은 2021. 6. 1.(일부 조문은 2022. 6. 1. 개정), 3-2-37은 2025. 3. 1. 기준입니다.</p></div></details><details><summary>Claude Sonnet 5 <span class="t">24.6s</span></summary>
+<div class="ans"><p>네, 서로 다른 규정을 따릅니다.</p>
+<h2>근거</h2>
+<p><strong>일반 교원</strong>: 「교원 연구년에 관한 규정」(규정번호 3-2-37)
+- 제1조(목적): "본 규정은 ... 정년트랙 전임교원의 학문발전과 연구풍토 조성을 위하여 시행하는 교원 연구년에 관한 사항을 규정함을 목적으로 한다. <strong>다만, 의과대학(간호학과 제외) 연구년제에 관한 규정은 따로 정한다.</strong>"
+- 제4조(신청자격): 신규 임용일로부터 5년 11개월 이상(6개월 연구년은 2년 11개월 이상) 근무, 정년퇴임까지 잔여 근무년수 3년 이상(6개월 연구년은 1년 6개월 이상), 최근 5년간(6개월 연구년은 3년간) 계열별 연구·산학협력 점수 요건 충족 등을 규정.</p>
+<p><strong>의과대학 교원</strong>: 「의과대학 연구년제 규정」(규정번호 3-2-34)
+- 제1조(목적): "이 규정은 울산대 의과대학에 재직하고 있는 정년트랙 전임교원의 연구 성과를 높이고 학문 발전에 기여할 수 있도록 하기 위한 연구년제의 운용에 관한 사항을 규정함을 목적으로 한다."
+- 제4조(신청자격): 소속(서울아산병원·울산대학교병원·강릉아산병원 등)에 따라 별도 기준을 두며, 예컨대 최초 신청자는 신규임용일로부터 7년 이상(병원 소속 교원은 3년 이상) 근무 등 일반 교원 규정과 다른 근무년수·재직 요건을 적용.</p>
+<h2>결론</h2>
+<ul>
+<li>「교원 연구년에 관한 규정」(3-2-37) 제1조 단서에서 <strong>의과대학(간호학과 제외)은 별도 규정을 따른다</strong>고 명시하고 있고,</li>
+<li>실제로 「의과대학 연구년제 규정」(3-2-34) 제4조는 신규임용일 기준 근무년수(7년/3년 등)와 병원별 세부 요건이 일반 교원 규정(3-2-37 제4조)의 요건(5년 11개월, 점수 요건 등)과 다르게 규정되어 있습니다.</li>
+</ul>
+<p>따라서 의과대학 교원은 일반 교원과 다른 별도 규정(3-2-34)의 신청자격을 따릅니다.</p></div></details><details><summary>Claude Haiku 4.5 <span class="t">29.2s</span></summary>
+<div class="ans"><p>네, <strong>의과대학 교원의 연구년 신청자격은 일반 교원과 다른 별도의 규정을 따릅니다.</strong></p>
+<h2>답변</h2>
+<h3>1. 의과대학 교원</h3>
+<p><strong>규정명</strong>: 의과대학 연구년제 규정<br />
+<strong>규정번호</strong>: 3-2-34<br />
+<strong>관련조문</strong>: 제4조(신청자격)</p>
+<p>의과대학 교원은 병원별로 기준이 다릅니다. 예를 들어:
+- <strong>서울아산병원, 울산대학교병원, 강릉아산병원</strong> 소속 교원:
+  - 최초 신청자: 신규임용일로부터 <strong>7년 이상</strong> 근무
+  - 연구년 종료 후 재신청: 연구년 사용기간의 7배 이상(최소 1년) 재직 필요
+- 다른 기준으로는 신규임용일로부터 <strong>3년 이상</strong> 근무로 더 단축된 기준도 있습니다.</p>
+<h3>2. 일반 교원</h3>
+<p><strong>규정명</strong>: 교원 연구년에 관한 규정<br />
+<strong>규정번호</strong>: 3-2-37<br />
+<strong>관련조문</strong>: 제4조(신청자격)</p>
+<p>일반 교원은 다음 요건을 모두 충족해야 합니다:
+- 본교 신규임용일로부터 <strong>5년 11개월 이상</strong>(1년 연구년 기준, 6개월 연구년 신청 시 2년 11개월 이상) 근무
+- 정년퇴임까지 잔여 근무년수 3년 이상
+- 최근 5년간의 연구 및 산학협력 점수 요건 충족</p>
+<p><strong>결론</strong>: 의과대학 교원이 더 단축된 근무 기간 요건(3~7년)을 적용받고 있으며, 일반 교원은 5년 11개월의 더 긴 근무 기간을 요구합니다.</p></div></details><details><summary>gemma-4-26b-a4b <span class="t">14.9s</span></summary>
+<div class="ans"><p>네, 의과대학 교원의 연구년 신청자격은 일반 교원과 다른 규정을 따릅니다. 각각의 규정명과 조번호는 다음과 같습니다.</p>
+<ul>
+<li><strong>일반 교원:</strong> 「교원 연구년에 관한 규정」 제4조(신청자격)</li>
+<li><strong>의과대학 교원:</strong> 「의과대학 연구년제 규정」 제4조(신청자격)</li>
+</ul></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">8.7s</span></summary>
+<div class="ans"><p>네, 의과대학 교원의 연구년 신청자격은 일반 교원과 다른 규정을 따릅니다. 각각의 규정명과 조번호는 다음과 같습니다.</p>
+<hr />
+<h2>1. 의과대학 교원 (별도 규정 적용)</h2>
+<p><strong>규정명:</strong> 「의과대학 연구년제 규정」<br />
+<strong>조번호:</strong> 제4조(신청자격)</p>
+<p>의과대학 소속 교원(서울아산병원·울산대학교병원·강릉아산병원)은 위 규정 제4조에 따라 연구년을 신청하며, 일반 교원 규정과는 별도로 운영됩니다. 제4조 제1항은 각 병원별로 다음과 같은 신청자격을 두고 있습니다.</p>
+<ul>
+<li><strong>서울아산병원</strong>: 최초 신청자로서 신규임용일로부터 7년 이상 근무한 교원, 연구년 종료일부터 연구년 사용기간의 7배 이상 재직한 교원(최소 1년 이상 재직), 교비(해외) 파견 중인 교원으로서 파견기간을 연장하여 연구년으로 전환하려는 교원, 병원 운영상 사정으로 연구년이 필요한 교원(교비파견및연구년제심의위원회 심의 및 총장 승인 필요), 기타 위원회가 특별히 필요하다고 인정한 교원</li>
+<li><strong>울산대학교병원</strong>: 최초 신청자로서 신규임용일로부터 3년 이상 근무한 교원, 해외연수 혹은 연구년을 사용한 교원으로서 병원 교원 최초임용일로부터 [(해외연수 년수 × 14) + (연구년 개월 수 × 2) + 3] 년 이상 근무한 교원(이전 연구년 종료일로부터 1년 이상, 해외연수 종료일로부터 사용 기간의 2배 이상 근무한 교원에 한함), 기타 의과대학 교비파견및연구년제심의위원회에서 특별히 필요하다고 인정한 교원</li>
+<li><strong>강릉아산병원</strong>: 최초 신청자로서 신규임용일로부터 7년 이상 근무한 교원, 연구년 종료일로부터 3년 이상 재직한 교원</li>
+</ul>
+<p>또한 제4조 제2항에 따라 대학·부속병원·협력병원의 주요 보직을 맡은 교원은 재임기간 동안 신청은 가능하나 보직 만료 후에 연구년을 사용하여야 합니다(필요 시 위원회 심의 및 총장 승인으로 예외 가능).</p>
+<hr />
+<h2>2. 일반 교원 (의과대학 소속 외)</h2>
+<p><strong>규정명:</strong> 「교원 연구년에 관한 규정」<br />
+<strong>조번호:</strong> 제4조(신청자격)</p>
+<p>일반 교원의 연구년 신청자격은 위 규정 제4조에 따릅니다. 주요 요건은 다음과 같습니다.</p>
+<ol>
+<li>본교 신규 임용일로부터 5년 11개월 이상(6개월 연구년 신청의 경우 2년 11개월 이상) 근무한 교원, 또는 재직 중 국내외 파견 및 연구년교원으로 선정되어 귀임 후 6년 이상(6개월 연구년 신청의 경우 3년 이상) 근무한 교원. 휴직기간·징계기간·직위해제기간은 근무년수 산정에서 제외하며, 연구우수교수 및 봉사우수교수는 선정 1회당 6개월의 근무년수를 단축 가능(최대 1년/6개월)</li>
+<li>정년퇴임 시까지의 잔여 근무년수가 3년 이상(6개월 연구년 신청의 경우 1년 6개월 이상)인 교원</li>
+<li>연구년 선정심사 직전 학년 말 기준 최근 5년간(6개월 연구년 신청의 경우 최근 3년간) 계열별·직급별 점수 요건을 충족한 교원(교육우수교수는 선정 1회당 1년간 점수 요건 충족으로 간주)</li>
+</ol>
+<hr />
+<h2>요약</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>규정명</th>
+<th>조번호</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>의과대학 교원</td>
+<td>「의과대학 연구년제 규정」</td>
+<td>제4조(신청자격)</td>
+</tr>
+<tr>
+<td>일반 교원</td>
+<td>「교원 연구년에 관한 규정」</td>
+<td>제4조(신청자격)</td>
+</tr>
+</tbody>
+</table>
+<p>의과대학 교원은 「교원 연구년에 관한 규정」이 아닌 「의과대학 연구년제 규정」이라는 별도 규정의 적용을 받으며, 병원별(서울아산병원·울산대학교병원·강릉아산병원)로 신청자격 요건이 세분화되어 있다는 점에서 일반 교원과 차이가 있습니다.</p></div></details></div><div class="qcard">
+<h4>Q8. 울산대학교 학칙 별표에 따르면 2023학년도 인문대학 입학정원은 몇 명인가?</h4>
+<p class="meta">유형: annex · 정답 조문: 2-1-1 · 기대 답: 339명 (학칙 별표1 입학정원)</p>
+<details><summary>Claude Fable 5 <span class="t">16.6s</span></summary>
+<div class="ans"><p><strong>339명입니다.</strong></p>
+<p>「울산대학교 학칙」(규정번호 2-1-1) <strong>(별표 1) 입학정원</strong>의 "1. 2023학년도 입학정원" 표에 따르면, 인문대학(인문계열: 국어국문학부, 영어영문학과, 일본어·일본학과, 중국어·중국학과, 프랑스어·프랑스학과, 스페인·중남미학과, 역사·문화학과, 철학·상담학과)의 입학정원은 <strong>339명</strong>으로 규정되어 있습니다.</p>
+<p>참고로 같은 별표에서 개설전공 중 〈한국어문학〉 전공은 정원 외로 모집한다고 명시되어 있으며, 이 339명은 학칙 별표상 인문대학 전체(인문계열 단일 모집단위) 기준 정원입니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">36.9s</span></summary>
+<div class="ans"><p><strong>339명</strong>입니다.</p>
+<h2>근거</h2>
+<p><strong>「울산대학교 학칙」(규정번호 2-1-1) 제2조(편제) 제1항</strong></p>
+<blockquote>
+<p>"본 대학교에 아산아너스칼리지, 미래엔지니어링융합대학, … 을 두며, 각 대학별 개설 학부(과) 입학정원은 <strong>별표1</strong>과 같다."</p>
+</blockquote>
+<p><strong>「울산대학교 학칙」(2-1-1) (별표 1) 입학정원 — "1. 2023학년도 입학정원"</strong> (별표 원문 표를 그대로 인용)</p>
+<table>
+<thead>
+<tr>
+<th>단과대학</th>
+<th>모집단위(계열)</th>
+<th>학부(과)</th>
+<th>개설전공</th>
+<th>입학정원</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인문대학</td>
+<td>인문계열</td>
+<td>국어국문학부</td>
+<td>국어국문학, \&lt;한국어문학&gt;</td>
+<td><strong>339</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>영어영문학과</td>
+<td>영어영문학</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>일본어·일본학과</td>
+<td>일본어‧일본학</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>중국어·중국학과</td>
+<td>중국어‧중국학</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>프랑스어·프랑스학과</td>
+<td>프랑스어‧프랑스학</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>스페인·중남미학과</td>
+<td>스페인‧중남미학</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>역사·문화학과</td>
+<td>역사‧문화학</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>철학·상담학과</td>
+<td>철학·상담</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>즉 2023학년도 인문대학의 입학정원 339명은 위 8개 학부(과)를 묶은 <strong>인문계열 단위의 총 정원</strong>이며, 별표 원문에도 학부(과)별로 나뉘어 있지 않습니다.</p>
+<h2>함께 확인되는 사항 (같은 별표)</h2>
+<ul>
+<li>별표 원문 단서: "개설전공 중 \&lt;한국어문학&gt;, \&lt;산업공학(계약학과)&gt; 전공은 <strong>정원 외로 모집</strong>함." → 국어국문학부의 \&lt;한국어문학&gt;은 339명에 포함되지 않습니다.</li>
+<li>2023학년도 전체 입학정원 계: 2,727[40] ([ ] 안은 의학과 정원으로 입학정원에 미포함)</li>
+<li>참고로 같은 별표의 2024학년도 인문대학(인문계열)은 314명이며, 2025·2026학년도에는 인문대학이 편제 개편으로 사라지고 "인문예술대학 — 글로벌인문학부"로 표기되어 있습니다(2025학년도 302명, 2026학년도 271명).</li>
+</ul>
+<p>주의: 위 표는 별표 원문 내용을 보존하되 병합 셀 구조를 읽기 쉽게 재구성한 것이며, 수치·문구는 원문 그대로입니다.</p></div></details><details><summary>Claude Sonnet 5 <span class="t">17.7s</span></summary>
+<div class="ans"><p>울산대학교 학칙(2-1-1) 별표 1 「입학정원」의 "1. 2023학년도 입학정원"에 따르면, 인문대학(인문계열) 입학정원은 <strong>339명</strong>입니다.</p>
+<ul>
+<li>근거: 「울산대학교 학칙」(2-1-1) (별표 1) 입학정원 — "1. 2023학년도 입학정원" 표, 인문대학(국어국문학부·영어영문학과·일본어·일본학과·중국어·중국학과·프랑스어·프랑스학과·스페인·중남미학과·역사·문화학과·철학·상담학과) 계 339명</li>
+<li>참고로 개설전공 중 &lt;한국어문학&gt;, &lt;산업공학(계약학과)&gt; 전공은 정원 외로 모집한다는 단서가 붙어 있습니다.</li>
+</ul></div></details><details><summary>Claude Haiku 4.5 <span class="t">18.6s</span></summary>
+<div class="ans"><p>질문에 대한 답변입니다.</p>
+<p><strong>규정</strong>: 울산대학교 학칙 (2-1-1)<br />
+<strong>별표</strong>: (별표 1) 입학정원</p>
+<p><strong>2023학년도 인문대학 입학정원: 339명</strong></p>
+<p>조문 원문에 따르면, 2023학년도 입학정원 표에서 인문대학의 입학정원은 다음과 같이 명시되어 있습니다:</p>
+<table>
+<thead>
+<tr>
+<th>단과대학</th>
+<th>모집단위</th>
+<th>학부(과)</th>
+<th>개설전공</th>
+<th>입학정원</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인문대학</td>
+<td>인문계열</td>
+<td>국어국문학부, 영어영문학과, 일본어·일본학과, 중국어·중국학과, 프랑스어·프랑스학과, 스페인·중남미학과, 역사·문화학과, 철학·상담학과</td>
+<td>-</td>
+<td><strong>339</strong></td>
+</tr>
+</tbody>
+</table></div></details><details><summary>gemma-4-26b-a4b <span class="t">20.3s</span></summary>
+<div class="ans"><p>울산대학교 학칙 [별표 1] 입학정원에 따르면, 2023학년도 인문대학의 입학정원은 <strong>339명</strong>입니다.</p></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">7.5s</span></summary>
+<div class="ans"><p>「울산대학교 학칙」 (2-1-1) <strong>(별표 1) 입학정원</strong>의 <strong>1. 2023학년도 입학정원</strong>에 따르면, 인문대학 소속 모집단위들의 입학정원은 다음과 같이 기재되어 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>단과대학</th>
+<th>모집단위 학부(과)</th>
+<th>모집단위 개설전공</th>
+<th>입학정원</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>국어국문학부</td>
+<td>국어국문학, &lt;한국어문학&gt;</td>
+<td>339</td>
+</tr>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>영어영문학과</td>
+<td>영어영문학</td>
+<td>339</td>
+</tr>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>일본어·일본학과</td>
+<td>일본어‧일본학</td>
+<td>339</td>
+</tr>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>중국어·중국학과</td>
+<td>중국어‧중국학</td>
+<td>339</td>
+</tr>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>프랑스어·프랑스학과</td>
+<td>프랑스어‧프랑스학</td>
+<td>339</td>
+</tr>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>스페인·중남미학과</td>
+<td>스페인‧중남미학</td>
+<td>339</td>
+</tr>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>역사·문화학과</td>
+<td>역사‧문화학</td>
+<td>339</td>
+</tr>
+<tr>
+<td>인문대학 / 인문 계열</td>
+<td>철학·상담학과</td>
+<td>철학·상담</td>
+<td>339</td>
+</tr>
+</tbody>
+</table>
+<p>즉, 2023학년도 인문대학의 입학정원은 <strong>339명</strong>으로 표기되어 있습니다.<br />
+(※ &lt;한국어문학&gt; 전공은 정원 외 모집이며, [ ] 안의 수는 의학과 정원으로서 입학정원에 포함되지 않는다는 주석이 있습니다.)</p></div></details></div><div class="qcard">
+<h4>Q9. 울산대학교 학칙의 가장 최근 개정본 시행일은 언제인가?</h4>
+<p class="meta">유형: history · 정답 조문: 2-1-1 · 기대 답: 2026-03-01 시행 (get_rule_history로 확인 — 데이터 기준일 2026-08-06 시점)</p>
+<details><summary>Claude Fable 5 <span class="t">20.6s</span></summary>
+<div class="ans"><p>울산대학교 학칙(규정번호 2-1-1)의 가장 최근 개정본 시행일은 <strong>2026년 3월 1일</strong>입니다.</p>
+<p><code>get_rule_history</code>로 확인한 「울산대학교 학칙」(2-1-1)의 제·개정 연혁에 따르면, 현행본은 2026. 3. 1. 시행 개정본이며, 그 직전 개정은 2025. 11. 1. 시행이었습니다. 이 학칙은 1970년대 이후 총 74건의 연혁 항목이 기록되어 있고, 현재 조문 100개조와 부칙 127건, 별표·서식 6건으로 구성되어 있습니다.</p>
+<p>참고로 특정 조문의 개정 내용(무엇이 바뀌었는지)까지는 연혁 목록만으로 확인되지 않으며, 필요하시면 해당 시행일의 부칙이나 개별 조문을 추가로 검색해 드릴 수 있습니다.</p></div></details><details><summary>Claude Opus 5 <span class="t">24.0s</span></summary>
+<div class="ans"><p><strong>2026년 3월 1일</strong>입니다.</p>
+<p><strong>근거</strong></p>
+<ul>
+<li><strong>울산대학교 학칙(규정번호 2-1-1)</strong> — 현행본 시행일 <code>20260301</code>, 개정 연혁상 가장 최근 항목이 <strong>2026. 3. 1. 개정</strong>입니다(그 직전은 2025. 11. 1. 개정).</li>
+<li><strong>울산대학교 학칙 부칙 127</strong> — "<strong>1. (시행일) 이 학칙은 2026년 3월 1일부터 시행한다.</strong>"</li>
+</ul>
+<p>즉, 학칙 본문에 마지막으로 붙은 부칙(부칙 127)의 시행일 조항이 2026년 3월 1일이며, 오늘(2026. 8. 7.) 기준으로 이미 시행 중인 현행 학칙입니다.</p>
+<p>참고로 <strong>일반대학원 학칙(2-1-2)</strong>, <strong>특수대학원 학칙(2-1-3)</strong>, <strong>의과학대학원 학칙(2-1-4)</strong> 도 현행본 시행일이 모두 2026년 3월 1일로 확인됩니다. 다만 이번 개정의 구체적 개정 사유·내용은 검색된 부칙 127 원문에 시행일 조항만 있어 확인되지 않습니다.</p></div></details><details><summary>Claude Sonnet 5 <span class="t">18.0s</span></summary>
+<div class="ans"><p>울산대학교 학칙(규정번호 2-1-1)의 가장 최근 개정 시행일은 <strong>2026년 3월 1일(20260301)</strong>입니다.</p>
+<p>근거: <code>get_rule_history</code> 조회 결과 최상단 이력(hseq 3439)이 <code>date: 20260301, kind: 개정</code>으로 확인되며, 규정 목록의 <code>effective_date</code> 필드도 동일하게 <code>20260301</code>로 표기되어 있습니다. (그 직전 개정은 2025-11-01, 2025-03-01 순으로 이력이 이어집니다.)</p></div></details><details><summary>Claude Haiku 4.5 <span class="t">40.2s</span></summary>
+<div class="ans"><h2>답변</h2>
+<p><strong>울산대학교 학칙</strong>의 가장 최근 개정본 시행일은 <strong>2026년 3월 1일</strong>입니다.</p>
+<h3>근거</h3>
+<ul>
+<li><strong>규정명</strong>: 울산대학교 학칙 (규정번호: 2-1-1)</li>
+<li><strong>시행일</strong>: 2026년 3월 1일(20260301)</li>
+<li><strong>개정 내용</strong>: 부칙 125에서 "이 학칙은 2025년 3월 1일부터 시행한다"는 조항과 이후의 개정사항이 반영되어 있습니다.</li>
+</ul>
+<p>규정 개정 연혁에 따르면 가장 최신의 개정(현재 버전 hseq 3439)이 2026년 3월 1일자로 시행 중입니다.</p></div></details><details><summary>gemma-4-26b-a4b <span class="t">18.7s</span></summary>
+<div class="ans"><p>울산대학교 학칙(규정 번호 2-1-1)의 가장 최근 개정본 시행일은 <strong>2026년 3월 1일</strong>입니다.</p></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">2.8s</span></summary>
+<div class="ans"><p>울산대학교 학칙(2-1-1)의 가장 최근 개정본 시행일은 <strong>2026년 3월 1일</strong>입니다.</p>
+<ul>
+<li>규정명: 울산대학교 학칙 (2-1-1, 제2편 학칙)</li>
+<li>최근 개정 시행일: 2026년 3월 1일 (hseq 3439, 개정)</li>
+</ul></div></details></div><div class="qcard">
+<h4>Q10. 직장 내 괴롭힘에 관한 교내 규정이 있나? 있다면 규정명과 목적 조항 내용을 알려줘.</h4>
+<p class="meta">유형: lookup · 정답 조문: 3-2-60 제1조 · 기대 답: 직장 내 괴롭힘 예방 및 처리에 관한 규정(3-2-60) 제1조(목적)</p>
+<details><summary>Claude Fable 5 <span class="t">25.2s</span></summary>
+<div class="ans"><p>네, 있습니다. <strong>「직장 내 괴롭힘 예방 및 처리에 관한 규정」(규정번호 3-2-60, 제3편 행정, 2024. 4. 1. 시행)</strong> 이 해당 규정입니다.</p>
+<p><strong>목적 조항(제1조) 원문:</strong></p>
+<blockquote>
+<p><strong>제1조(목적)</strong> 이 규정은 울산대학교(이하 "대학"라 한다) 내에서 교직원들이 안전하게 근무할 수 있도록 괴롭힘 행위를 예방·처리하는 제반 사항을 규정함을 목적으로 한다.</p>
+</blockquote>
+<p>참고로 이 규정은 총 18개 조로 구성되어 있으며, 검색으로 확인된 주요 내용은 다음과 같습니다.</p>
+<ul>
+<li><strong>제4조(직장 내 괴롭힘 행위의 금지)</strong>: 지위·관계의 우위를 이용해 업무상 적정범위를 넘어 신체적·정신적 고통을 주거나 근무환경을 악화시키는 행위를 괴롭힘으로 정의하고 금지합니다.</li>
+<li><strong>제5조(금지되는 직장 내 괴롭힘 행위)</strong>: 폭행·협박, 지속·반복적 폭언, 따돌림, 사적 용무 지시 등 9가지 유형을 열거합니다.</li>
+<li><strong>제6조</strong>: 예방·대응 업무는 인권센터 및 인사부서(교무팀, 총무인사팀)가 담당합니다.</li>
+<li><strong>제14조·제15조</strong>: 괴롭힘이 확인되면 행위자에게 징계·근무장소 변경 등의 조치를 하고, 피해자에게는 배치전환·심리상담 지원 등 보호 조치를 합니다.</li>
+<li><strong>제18조</strong>: 신고자·피해자에 대한 불리한 처우를 금지하며, 규정에 없는 사항은 근로기준법에 따릅니다.</li>
+</ul></div></details><details><summary>Claude Opus 5 <span class="t">27.9s</span></summary>
+<div class="ans"><p>네, 있습니다.</p>
+<h2>규정명</h2>
+<p><strong>「직장 내 괴롭힘 예방 및 처리에 관한 규정」</strong> (규정번호 3-2-60, 제3편 행정, 시행일 2024. 4. 1., 총 18개 조)</p>
+<h2>목적 조항 (제1조)</h2>
+<blockquote>
+<p><strong>제1조(목적)</strong> 이 규정은 울산대학교(이하 "대학"라 한다) 내에서 교직원들이 안전하게 근무할 수 있도록 괴롭힘 행위를 예방·처리하는 제반 사항을 규정함을 목적으로 한다.</p>
+</blockquote>
+<h2>함께 참고할 만한 핵심 조문</h2>
+<ul>
+<li><strong>제3조(대학의 책무)</strong>: 대학은 직장 내 괴롭힘을 예방하고 발생 시 적절히 대응할 수 있도록 정책을 수립·시행하여야 한다.</li>
+<li><strong>제4조(직장 내 괴롭힘 행위의 금지)</strong>: ① "직장 내 괴롭힘 행위"란 교직원이 직장에서의 지위 또는 관계 등의 우위를 이용하여 업무상 적정범위를 넘어 다른 교직원에게 신체적·정신적 고통을 주거나 근무환경을 악화시키는 행위를 말한다. ② 누구든지 직장 내 괴롭힘 행위를 하여서는 아니 된다.</li>
+<li><strong>제6조(직장 내 괴롭힘 예방·대응 조직)</strong>: 예방·대응 업무는 <strong>인권센터 및 인사부서(교무팀, 총무인사팀)</strong>에서 담당한다.</li>
+<li><strong>제7조(예방교육)</strong>: 교직원 대상으로 <strong>연 1회 1시간 이상</strong> 실시.</li>
+</ul>
+<p>제5조에는 금지되는 구체적 행위 9가지(폭행·협박, 지속·반복적 욕설·폭언, 명예훼손, 사적 심부름 지시, 집단 따돌림·정보 배제 등)가 열거되어 있고, 제15조(피해자 보호)·제17조(재발방지조치)에 사후 조치가 규정되어 있습니다.</p>
+<p>상담·신고 절차나 조사 절차 등 구체적인 처리 흐름(제8조~제14조)이 필요하시면 해당 조문도 찾아드리겠습니다.</p></div></details><details><summary>Claude Sonnet 5 <span class="t">37.3s</span></summary>
+<div class="ans"><p>네, 있습니다.</p>
+<p><strong>규정명</strong>: 「직장 내 괴롭힘 예방 및 처리에 관한 규정」(규정번호 3-2-60, 시행일 2024.4.1.)</p>
+<p><strong>제1조(목적)</strong></p>
+<blockquote>
+<p>"이 규정은 울산대학교(이하 "대학"라 한다) 내에서 교직원들이 안전하게 근무할 수 있도록 괴롭힘 행위를 예방·처리하는 제반 사항을 규정함을 목적으로 한다."</p>
+</blockquote></div></details><details><summary>Claude Haiku 4.5 <span class="t">24.2s</span></summary>
+<div class="ans"><p>네, 울산대학교에 직장 내 괴롭힘에 관한 규정이 있습니다.</p>
+<h2>규정 정보</h2>
+<p><strong>규정명:</strong> 직장 내 괴롭힘 예방 및 처리에 관한 규정 (규정번호: 3-2-60)
+<strong>시행일:</strong> 2024년 4월 1일</p>
+<h2>목적 조항</h2>
+<p><strong>제1조(목적)</strong></p>
+<blockquote>
+<p>이 규정은 울산대학교(이하 "대학"라 한다) 내에서 교직원들이 안전하게 근무할 수 있도록 괴롭힘 행위를 예방·처리하는 제반 사항을 규정함을 목적으로 한다.</p>
+</blockquote>
+<p>이 규정은 총 18개 조항으로 구성되어 있으며, 직장 내 괴롭힘의 정의, 금지되는 행위, 예방교육, 신고 및 처리절차, 피해자 보호조치 등을 다루고 있습니다. 직장 내 괴롭힘 관련 사항은 <strong>인권센터</strong> 및 <strong>인사부서</strong>(교무팀, 총무인사팀)에서 담당합니다.</p></div></details><details><summary>gemma-4-26b-a4b <span class="t">19.3s</span></summary>
+<div class="ans"><p>네, 직장 내 괴롭힘에 관한 교내 규정이 있습니다. 해당 규정의 명칭과 목적 조항의 내용은 다음과 같습니다.</p>
+<ul>
+<li><strong>규정명</strong>: 직장 내 괴롭힘 예방 및 처리에 관한 규정</li>
+<li><strong>목적 (제1조)</strong>: 이 규정은 울산대학교(이하 "대학"라 한다) 내에서 교직원들이 안전하게 근무할 수 있도록 괴롭힘 행위를 예방·처리하는 제반 사항을 규정함을 목적으로 한다.</li>
+</ul></div></details><details><summary>Solar Pro4 (Upstage) <span class="t">3.1s</span></summary>
+<div class="ans"><p>네, 있습니다. 관련 규정은 다음과 같습니다.</p>
+<p><strong>규정명:</strong> 「직장 내 괴롭힘 예방 및 처리에 관한 규정」 (제3편 행정, 2024. 4. 1. 시행)</p>
+<p><strong>목적 조항 (제1조):</strong></p>
+<blockquote>
+<p>이 규정은 울산대학교(이하 "대학"이라 한다) 내에서 교직원들이 안전하게 근무할 수 있도록 괴롭힘 행위를 예방·처리하는 제반 사항을 규정함을 목적으로 한다.</p>
+</blockquote>
+<p>이 규정은 직장 내 괴롭힘 행위의 정의(제4조), 금지되는 행위 유형(제5조), 예방·대응 조직(인권센터 및 인사부서, 제6조), 예방교육(제7조), 행위자 조치(제14조) 등을 담고 있습니다.</p></div></details></div>
+</section>
+
+<div class="fine">벤치 실행 2026-08-07 (Solar Pro4 2026-08-09 추가) (3090 Claude Code CLI + Python 하네스) · 검색 데이터
+기준일 2026-08-06 (현행 규정 307건) · 채점 기준·원자료: data/eval/ (pregraded_review.md,
+grading_sheet.md, results/)</div>
+</div></body></html>
