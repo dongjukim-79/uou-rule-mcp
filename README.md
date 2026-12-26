@@ -7,6 +7,10 @@ Claude에 **커넥터로 연결**하면 규정에 관한 질문에 **근거 조�
 이 페이지는 운영 중인 규정 MCP 서비스의 **커넥터 주소를 공유받은 분**이 연결하고 사용하는 방법을 안내합니다.
 따로 프로그램을 설치할 필요가 없습니다.
 
+<!-- family-line:start -->
+**같은 제작자의 도구:** [UWIN MCP](https://github.com/dongjukim-79/uwin-mcp-dist) · [가명화 MCP](https://github.com/dongjukim-79/pseudonymizer-mcp) · [행사의 여왕](https://github.com/dongjukim-79/UOU_Event_Helper) · [주차등록 자동화 도우미](https://github.com/dongjukim-79/uou-parking-helper) · [UOU 디자인 문법](https://github.com/dongjukim-79/uou-design-md) → [전체 보기](#함께-만든-도구)
+<!-- family-line:end -->
+
 > **비공식 도구입니다.** 답변은 검색을 돕는 참고 자료이며, 효력이 있는 것은 규정관리시스템의 원문입니다.
 > 규정 해석·적용이 중요한 사안은 반드시 원문으로 확인하십시오.
 
