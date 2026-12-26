@@ -7,9 +7,19 @@ Claude에 **커넥터로 연결**하면 규정에 관한 질문에 **근거 조�
 이 페이지는 운영 중인 규정 MCP 서비스의 **커넥터 주소를 공유받은 분**이 연결하고 사용하는 방법을 안내합니다.
 따로 프로그램을 설치할 필요가 없습니다.
 
-<!-- family-line:start -->
-**같은 제작자의 도구:** [UWIN MCP](https://github.com/dongjukim-79/uwin-mcp-dist) · [가명화 MCP](https://github.com/dongjukim-79/pseudonymizer-mcp) · [행사의 여왕](https://github.com/dongjukim-79/UOU_Event_Helper) · [주차등록 자동화 도우미](https://github.com/dongjukim-79/uou-parking-helper) · [UOU 디자인 문법](https://github.com/dongjukim-79/uou-design-md) → [전체 보기](#함께-만든-도구)
-<!-- family-line:end -->
+<!-- family:start -->
+<!-- cards -->
+### 이런 도구도 만들었습니다
+
+<p>
+<a href="https://github.com/dongjukim-79/uwin-mcp-dist"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/uwin.png" width="270" alt="품의를 말로 올리고 싶다면 — UWIN MCP"></a>
+<a href="https://github.com/dongjukim-79/pseudonymizer-mcp"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/pseudo.png" width="270" alt="AI에 명단을 넣기 불안하다면 — 가명화 MCP"></a>
+<a href="https://github.com/dongjukim-79/UOU_Event_Helper"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/event.png" width="270" alt="행사 서류가 산더미라면 — 행사의 여왕"></a>
+<a href="https://github.com/dongjukim-79/uou-parking-helper"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/park.png" width="270" alt="행사 주차등록이 번거롭다면 — 주차등록 자동화 도우미"></a>
+<a href="https://github.com/dongjukim-79/uou-design-md"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/design.png" width="270" alt="문서를 학교답게 꾸미려면 — UOU 디자인 문법"></a>
+<a href="#함께-만든-도구"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/all.png" width="270" alt="함께 만든 도구 전체 보기"></a>
+</p>
+<!-- family:end -->
 
 > **비공식 도구입니다.** 답변은 검색을 돕는 참고 자료이며, 효력이 있는 것은 규정관리시스템의 원문입니다.
 > 규정 해석·적용이 중요한 사안은 반드시 원문으로 확인하십시오.
